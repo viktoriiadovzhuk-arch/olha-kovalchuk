@@ -9,18 +9,22 @@
 <meta property="og:description" content="Уроки, практики й воркбук про вплив батьківських програм на ваше життя. Доступ на рік, 500 €.">
 <meta property="og:type" content="website">
 <!-- Коли буде фото: <meta property="og:image" content="https://ДОМЕН/mamapapa/images/og.jpg"> -->
-<meta name="theme-color" content="#0D3329">
+<meta name="theme-color" content="#0A2C2A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='16' r='11' fill='%23E3EADF'/%3E%3Ccircle cx='20' cy='16' r='11' fill='%23FF9438' fill-opacity='.88'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Geologica:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@200..600&display=swap" rel="stylesheet">
 <!-- Meta Pixel / GA4 сюди -->
 <style>
 :root{
-  --pine:#0D3329; --pine-2:#17483A; --moon:#E3EADF; --paper:#F7F4EA; --sun:#FF9438; --sun-2:#FFB36B;
+  --pine:#0A2C2A; --pine-2:#175A53; --moon:#E2F0E9; --paper:#FDF8F1; --sun:#FF9A5C; --sun-2:#FFD27A;
+  --g-sun:radial-gradient(circle at 66% 24%,#FFE7A6,#FFB860 34%,#FF7F66 74%,#E9607E);
+  --g-moon:radial-gradient(circle at 32% 24%,#fff,#DFF2EA 36%,#9AD2C7 76%,#63ABA8);
+  --g-btn:linear-gradient(100deg,#FFD786,#FFA45F 52%,#FF8069);
+  --g-night:linear-gradient(140deg,#2A8A80,#0F4742 60%,#0A2C2A);
   --ink:#10261F; --soft:#3E544B; --line:rgba(16,38,31,.2);
-  --display:"Geologica","Commissioner",system-ui,sans-serif; --body:"Commissioner",system-ui,sans-serif;
+  --display:"Commissioner",system-ui,sans-serif; --body:"Commissioner",system-ui,sans-serif;
   --fs-h2:clamp(2.25rem,min(8.6vw,9vh),5.25rem);
   --fs-h3:clamp(1.3rem,4.6vw,1.9rem);
   --fs-body:clamp(1.0625rem,1.15vw,1.2rem);
@@ -36,9 +40,9 @@ ul,ol{list-style:none}
 img,svg{display:block;max-width:100%}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
-h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance}
-h2{font-size:var(--fs-h2);line-height:1.06;letter-spacing:-.035em}
-h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.015em}
+h1,h2,h3{font-family:var(--display);font-weight:200;text-wrap:balance}
+h2{font-size:var(--fs-h2);line-height:1.08;letter-spacing:-.03em}
+h3{font-size:var(--fs-h3);line-height:1.2;letter-spacing:-.01em;font-weight:300}
 p{max-width:58ch;text-wrap:pretty}
 .wrap{width:min(100%,1500px);margin-inline:auto;padding-inline:var(--gutter)}
 .sect{position:relative;padding-block:var(--sect);overflow-x:clip}
@@ -50,11 +54,11 @@ p{max-width:58ch;text-wrap:pretty}
 .sunbg :focus-visible{outline-color:var(--pine)}
 
 /* кнопка: пігулка, всередині сходить диск */
-.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:.95em 1.9em;border:0;border-radius:99px;background:var(--sun);color:var(--ink);font:700 1.0625rem/1.15 var(--body);text-decoration:none;text-align:center}
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:.95em 1.9em;border:0;border-radius:99px;background:var(--sun);color:var(--ink);font:500 1.0625rem/1.15 var(--body);text-decoration:none;text-align:center}
 .btn::before{content:"";position:absolute;z-index:-1;left:50%;top:100%;width:130%;aspect-ratio:1;border-radius:50%;background:#fff;translate:-50% 8%;transition:translate .55s var(--ease)}
 .sunbg .btn{background:var(--pine);color:#fff}.sunbg .btn::before{background:var(--pine-2)}
 @media (hover:hover){.btn:hover::before{translate:-50% -62%}}
-.link{display:inline-flex;align-items:center;min-height:48px;background:none;border:0;padding:0;font-weight:600;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1.5px}
+.link{display:inline-flex;align-items:center;min-height:48px;background:none;border:0;padding:0;font-weight:500;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1.5px}
 
 /* форма-перетин для фото */
 .lens{clip-path:url(#lens);aspect-ratio:1.2/1.833;overflow:hidden;background:var(--pine-2)}
@@ -63,9 +67,9 @@ p{max-width:58ch;text-wrap:pretty}
 
 /* ---------- 1. перший екран ---------- */
 .hero{--R:min(36vw,19.5svh);min-height:100svh;display:flex;flex-direction:column;padding:1.1rem 0 1.5rem;overflow:clip;position:relative}
-.hero .top{display:flex;justify-content:space-between;gap:1rem;font-weight:600;font-size:.9375rem}
+.hero .top{display:flex;justify-content:space-between;gap:1rem;font-weight:500;font-size:.9375rem}
 .hero-in{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:.9rem;align-items:center;text-align:center}
-h1{font-size:min(17.4vw,13svh);line-height:1;letter-spacing:-.045em;white-space:nowrap}
+h1{font-size:min(17vw,13svh);line-height:1;letter-spacing:-.035em;white-space:nowrap}
 .stage{position:relative;width:calc(var(--R)*2.8);height:calc(var(--R)*2);flex:none}
 .disc{position:absolute;top:0;width:calc(var(--R)*2);aspect-ratio:1;border-radius:50%}
 .disc.m{left:0;background:var(--moon)}
@@ -73,7 +77,7 @@ h1{font-size:min(17.4vw,13svh);line-height:1;letter-spacing:-.045em;white-space:
 .stage .lens{position:absolute;left:50%;top:50%;width:calc(var(--R)*1.2);translate:-50% -50%}
 .orbit{position:absolute;left:50%;top:50%;width:calc(var(--R)*2.5);aspect-ratio:1;translate:-50% -50%;border:1px solid rgba(227,234,223,.22);border-radius:50%;animation:spin 46s linear infinite}
 .orbit::after{content:"";position:absolute;left:14.6%;top:14.6%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--sun-2)}
-.float{position:absolute;z-index:3;background:var(--paper);color:var(--ink);border-radius:99px;padding:.6em 1.05em;font:700 .875rem/1.15 var(--body);white-space:nowrap}
+.float{position:absolute;z-index:3;background:var(--paper);color:var(--ink);border-radius:99px;padding:.6em 1.05em;font:500 .875rem/1.15 var(--body);white-space:nowrap}
 .f1{left:5%;bottom:1%}.f2{right:6%;top:3%}
 .hero .buy{display:flex;flex-direction:column;align-items:center;gap:.15rem}
 .hero .lead{max-width:34ch}
@@ -106,7 +110,7 @@ h1{font-size:min(17.4vw,13svh);line-height:1;letter-spacing:-.045em;white-space:
 .sky i{position:absolute;left:50%;top:0;width:var(--D);height:var(--D);margin-left:calc(var(--D)/-2);border-radius:50%;mix-blend-mode:multiply;will-change:transform}
 .sky .a{background:#BFD0C0;transform:translateX(calc((1 - var(--p,1))*-75vw - var(--D)*.21))}
 .sky .b{background:var(--sun);transform:translateX(calc((1 - var(--q,1))*75vw + var(--D)*.21))}
-.sky b{position:absolute;left:50%;top:50%;translate:-50% -50%;font:600 clamp(2rem,5vw,4rem)/1 var(--display);color:var(--ink);opacity:var(--you,1)}
+.sky b{position:absolute;left:50%;top:50%;translate:-50% -50%;font:200 clamp(2rem,5vw,4rem)/1 var(--display);color:var(--ink);opacity:var(--you,1)}
 .says{position:relative;min-height:15.5rem}
 .says>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1rem}
 .js .says>div{position:absolute;inset:0;opacity:0;transform:translateY(22px);transition:opacity .45s,transform .6s var(--ease);visibility:hidden}
@@ -119,7 +123,7 @@ html:not(.js) .eclipse,html:not(.js) .pin{height:auto;position:relative}
 .know{display:grid;gap:2rem}
 .gauge{display:flex;align-items:center;gap:1.1rem;position:sticky;top:0;z-index:4;background:var(--moon);padding-block:.75rem}
 .gauge svg{width:72px;flex:none}
-.gauge p{font-weight:600;line-height:1.3}
+.gauge p{font-weight:500;line-height:1.3}
 .gauge #lit{transition:d .5s}
 .chips{display:flex;flex-wrap:wrap;gap:.6rem}
 .chip{border:1.5px solid var(--ink);background:none;border-radius:1.75rem;padding:.8rem 1.25rem;min-height:52px;text-align:left;line-height:1.3;transition:background .25s,color .25s,scale .25s var(--ease)}
@@ -136,7 +140,7 @@ html:not(.js) .eclipse,html:not(.js) .pin{height:auto;position:relative}
 
 /* ---------- 4. теми ---------- */
 .themes{display:grid;gap:2.5rem}
-.themes li{border-top:1.5px solid var(--ink);padding:1.15rem 0;font:600 clamp(1.35rem,2.5vw,2.3rem)/1.18 var(--display);text-wrap:balance;transition:padding .45s var(--ease)}
+.themes li{border-top:1.5px solid var(--ink);padding:1.15rem 0;font:300 clamp(1.35rem,2.5vw,2.3rem)/1.18 var(--display);text-wrap:balance;transition:padding .45s var(--ease)}
 .themes li:last-child{border-bottom:1.5px solid var(--ink)}
 .halo{position:absolute;right:-22vw;top:-12vw;width:60vw;aspect-ratio:1;border-radius:50%;background:var(--sun-2);opacity:.55}
 @media (hover:hover){.themes li:hover{padding-left:1.5rem}}
@@ -157,10 +161,10 @@ html:not(.js) .eclipse,html:not(.js) .pin{height:auto;position:relative}
 
 /* ---------- 6. сфери ---------- */
 .orbs{display:flex;flex-wrap:wrap;justify-content:center;margin-top:2.5rem}
-.orb{width:47vw;max-width:17rem;aspect-ratio:1;border:0;border-radius:50%;margin:-.6rem -.35rem;padding:1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;font:600 clamp(1.15rem,5vw,1.5rem)/1.1 var(--display);color:var(--ink);background:var(--moon);mix-blend-mode:normal;transition:scale .45s var(--ease)}
+.orb{width:47vw;max-width:17rem;aspect-ratio:1;border:0;border-radius:50%;margin:-.6rem -.35rem;padding:1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;font:300 clamp(1.15rem,5vw,1.5rem)/1.1 var(--display);color:var(--ink);background:var(--moon);mix-blend-mode:normal;transition:scale .45s var(--ease)}
 .orb:nth-child(3n+2){background:var(--sun)}
 .orb:nth-child(3n){background:var(--pine-2);color:var(--moon);box-shadow:inset 0 0 0 1.5px var(--moon)}
-.orb span{font:600 .9375rem/1.2 var(--body);text-decoration:underline;text-underline-offset:.25em}
+.orb span{font:500 .9375rem/1.2 var(--body);text-decoration:underline;text-underline-offset:.25em}
 .orb:focus-visible{outline-offset:-8px;border-radius:50%}
 @media (hover:hover){.orb:hover{scale:1.08;z-index:2}}
 @media (min-width:1000px){.orbs{flex-wrap:nowrap;margin-top:4.5rem}.orb{width:calc((100% + 6rem)/7);max-width:none;margin:0 -.5rem;font-size:clamp(1.05rem,1.45vw,1.6rem)}.orb:nth-child(even){translate:0 4.5rem}.orbs{padding-bottom:4.5rem}}
@@ -171,10 +175,10 @@ html:not(.js) .eclipse,html:not(.js) .pin{height:auto;position:relative}
 .who-ph{position:relative;display:flex;justify-content:center;margin-top:calc(var(--sect)*-1.35);z-index:2}
 .who-ph .lens{width:min(70vw,21rem)}
 .who-tx>*+*{margin-top:1.25rem}
-.who-tx .years{margin-top:2rem}.years{display:flex;align-items:center;gap:1rem;font-weight:600}
-.years b{font:600 clamp(4.5rem,18vw,9rem)/.9 var(--display)}
+.who-tx .years{margin-top:2rem}.years{display:flex;align-items:center;gap:1rem;font-weight:500}
+.years b{font:200 clamp(4.5rem,18vw,9rem)/.9 var(--display)}
 .teach{display:flex;flex-wrap:wrap;gap:.5rem}
-.teach li{background:var(--paper);border-radius:99px;padding:.55rem 1.1rem;font-weight:600}
+.teach li{background:var(--paper);border-radius:99px;padding:.55rem 1.1rem;font-weight:500}
 @media (min-width:1000px){.who{grid-template-columns:5fr 7fr;gap:5vw;align-items:start}.who-ph{margin-top:calc(var(--sect)*-1.6)}.who-ph .lens{width:min(32vw,29rem)}}
 
 /* ---------- 8. відгуки ---------- */
@@ -183,7 +187,7 @@ html:not(.js) .eclipse,html:not(.js) .pin{height:auto;position:relative}
 .rev:nth-child(2){background:var(--sun);border-radius:2rem 2rem 0 2rem}
 .rev:nth-child(3){background:var(--pine);color:var(--moon)}
 .rev p{font-size:1.15rem;line-height:1.45}
-.rev footer{font-size:.9375rem;font-weight:600}
+.rev footer{font-size:.9375rem;font-weight:500}
 @media (min-width:1000px){.revs{overflow:visible;gap:1.5rem;align-items:start;margin-inline:0;padding-inline:0}.rev{flex:1;padding:2.5rem 2.25rem}.rev:nth-child(2){margin-top:4rem}.rev:nth-child(3){margin-top:1.5rem}.rev p{font-size:1.3rem}}
 
 /* ---------- 9. офер: рік із 12 місяців ---------- */
@@ -195,13 +199,13 @@ html:not(.js) .eclipse,html:not(.js) .pin{height:auto;position:relative}
 .js .year.in .mo{opacity:1}
 .core{position:absolute;inset:19%;border-radius:50%;background:var(--sun);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:scale 1s var(--ease)}
 .js .year:not(.in) .core{scale:.55}
-.core strong{font:600 clamp(3.6rem,17vw,8rem)/1 var(--display);letter-spacing:-.045em;white-space:nowrap}
-.core span{font-weight:700;line-height:1.25;font-size:clamp(1rem,1.6vw,1.3rem)}
+.core strong{font:200 clamp(3.6rem,17vw,8rem)/1 var(--display);letter-spacing:-.04em;white-space:nowrap}
+.core span{font-weight:500;line-height:1.25;font-size:clamp(1rem,1.6vw,1.3rem)}
 .pack li{display:grid;grid-template-columns:30px 1fr;gap:1rem;padding:1rem 0;border-top:1px solid rgba(227,234,223,.3);line-height:1.4}
 .pack svg{width:30px;margin-top:.05em}
-.pack b{display:block;font:600 1.35rem/1.2 var(--display);margin-bottom:.2rem}
+.pack b{display:block;font:300 1.35rem/1.2 var(--display);margin-bottom:.2rem}
 .offer-cta{margin-top:1.75rem;display:flex;flex-direction:column;gap:.5rem}
-.offer-cta p{font-size:1rem}.offer-cta .back14{border:1.5px solid var(--sun);border-radius:1.25rem;padding:.9rem 1.15rem;margin-top:.6rem;max-width:34rem}.offer-cta .agree{font-size:.9375rem;line-height:1.6;max-width:44ch}.agree a{display:inline-block;padding-block:.7rem;margin-block:-.7rem}
+.offer-cta p{font-size:1rem}.offer-cta .agree{font-size:.9375rem;line-height:1.6;max-width:44ch}.agree a{display:inline-block;padding-block:.7rem;margin-block:-.7rem}
 @media (min-width:1000px){.offer{grid-template-columns:1fr 1fr;gap:6vw;align-items:center}.offer h2{margin-bottom:2rem}.year{margin-left:-4vw;width:calc(100% + 4vw);max-width:44rem}.offer-cta{align-items:flex-start}.offer-tx{order:2}}
 .offer h2{margin-bottom:1.5rem}
 
@@ -209,7 +213,7 @@ html:not(.js) .eclipse,html:not(.js) .pin{height:auto;position:relative}
 .faq{display:grid;gap:2rem}
 details{border-top:1.5px solid var(--ink)}
 details:last-child{border-bottom:1.5px solid var(--ink)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1.25rem;min-height:68px;padding:1rem 0;font:600 clamp(1.2rem,1.9vw,1.6rem)/1.2 var(--display)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1.25rem;min-height:68px;padding:1rem 0;font:300 clamp(1.2rem,1.9vw,1.6rem)/1.2 var(--display)}
 summary::-webkit-details-marker{display:none}
 summary i{flex:none;position:relative;width:44px;height:28px}
 summary i::before,summary i::after{content:"";position:absolute;top:0;width:28px;height:28px;border-radius:50%;transition:translate .5s var(--ease)}
@@ -237,7 +241,7 @@ footer.legal{background:var(--pine);color:var(--moon);padding-block:3rem 7.5rem;
 @media (min-width:1000px){.sticky-cta{inset:auto 1.75rem 1.75rem auto;padding:0}}
 .help{position:fixed;z-index:41;left:var(--gutter);right:var(--gutter);bottom:calc(5.75rem + env(safe-area-inset-bottom));max-width:23rem;background:var(--paper);color:var(--ink);border-radius:1.6rem 1.6rem 1.6rem 0;padding:1.2rem 3.5rem .8rem 1.35rem;box-shadow:0 14px 44px rgba(13,51,41,.32);transform:translateY(40px) scale(.92);transform-origin:0 100%;opacity:0;visibility:hidden;transition:transform .5s var(--ease),opacity .35s,visibility .5s}
 .help.on{transform:none;opacity:1;visibility:visible}
-.help b{font:600 1.3rem/1.2 var(--display)}
+.help b{font:300 1.3rem/1.2 var(--display)}
 .x{position:absolute;right:.5rem;top:.5rem;width:44px;height:44px;border:0;background:none;font-size:1.6rem;line-height:1}
 @media (min-width:1000px){.help{left:1.75rem;right:auto;bottom:1.75rem}}
 dialog{border:0;padding:0;color:var(--ink);background:var(--paper);width:min(100%,36rem);max-width:none;max-height:88svh;overflow:auto;overscroll-behavior:contain;margin:auto auto 0;border-radius:2.25rem 2.25rem 0 0}
@@ -254,6 +258,72 @@ dialog[open]{animation:sheet .55s var(--ease)}dialog[open]::backdrop{animation:f
 @media (min-width:700px){.dlg{padding:2.75rem}}
 body:has(dialog[open]){overflow:hidden}
 
+/* ---------- барви: ніч, світанок, день, захід ---------- */
+body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+.aura{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit;-webkit-mask:linear-gradient(transparent,#000 18rem,#000 calc(100% - 18rem),transparent);mask:linear-gradient(transparent,#000 18rem,#000 calc(100% - 18rem),transparent)}
+.hero .aura{-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+.aura i{position:absolute;width:max(70vw,34rem);aspect-ratio:1;border-radius:50%;animation:drift 22s ease-in-out infinite alternate}
+.aura i:nth-child(1){left:-22vw;top:-18%;background:radial-gradient(closest-side,rgba(58,170,156,.62),transparent)}
+.aura i:nth-child(2){right:-18vw;top:22%;background:radial-gradient(closest-side,rgba(255,122,102,.5),transparent);animation-duration:28s;animation-direction:alternate-reverse}
+.aura i:nth-child(3){left:18vw;bottom:-42%;background:radial-gradient(closest-side,rgba(255,122,102,.34),transparent);animation-duration:34s}
+@keyframes drift{from{transform:translate(-5%,-4%) scale(.92)}to{transform:translate(9%,8%) scale(1.12)}}
+.hero>.wrap,.dark>.wrap,.fin>.wrap{position:relative;z-index:1}
+.dawn,.dusk{height:clamp(19rem,38vw,34rem);margin-block:-1px;position:relative}
+.dawn{z-index:3;background:linear-gradient(#0A2C2A,#1B6660 24%,#8D8C8B 43%,#F2997F 62%,#FFD3AC 81%,#FDF8F1)}
+.dusk{background:linear-gradient(#FDF8F1,#FFD3AC 19%,#F2997F 38%,#8D8C8B 57%,#1B6660 76%,#0A2C2A)}
+
+.btn{background:var(--g-btn)}
+.sunbg .btn,.sunbg .btn::before{background:var(--g-night)}
+.disc.m{background:var(--g-moon);box-shadow:0 0 110px rgba(134,214,200,.4)}
+.disc.s{background:var(--g-sun);box-shadow:0 0 110px rgba(255,132,96,.5)}
+h1 span{background:linear-gradient(95deg,#fff,#A9E0D3);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+h1 span:last-child{background-image:linear-gradient(95deg,#FFE3A0,#FF9D6E 60%,#FF8577)}
+h1 .dash{background-image:linear-gradient(95deg,#A9E0D3,#FFE3A0)}
+.ph{color:#fff;background:linear-gradient(165deg,#1B6660,#6B5C66 58%,#C9685F)}
+.lens{background:none}
+
+.eclipse{background:radial-gradient(70vw 60vw at 0 45%,rgba(171,222,209,.6),transparent 70%),radial-gradient(70vw 60vw at 100% 70%,rgba(255,190,160,.6),transparent 70%),var(--paper)}
+.sky .a{background:radial-gradient(circle at 32% 26%,#E9F7F1,#A5D8CC 60%,#78BDB4)}
+.sky i{mix-blend-mode:normal}
+.sky .b{background:radial-gradient(circle at 66% 24%,rgba(255,231,166,.9),rgba(255,184,96,.84) 34%,rgba(255,127,102,.8) 74%,rgba(233,96,126,.84));box-shadow:0 0 90px rgba(255,150,110,.35)}
+
+.know-s{background:linear-gradient(#FDF8F1,#D3ECE3 26%,#E9F1E6 62%,#FFE2D0)}
+.gauge{background:none}
+.chip{border:1px solid rgba(16,38,31,.45);background:rgba(255,255,255,.45)}
+.chip[aria-pressed=true]{background:var(--g-night);border-color:transparent}
+@media (max-width:999px){.gauge{background:rgba(224,240,232,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter)}}
+
+#themes{background:linear-gradient(#FFE2D0,#FFCB8C 20%,#FF9F6C 62%,#FF8A80)}
+.themes li,.themes li:last-child{border-color:rgba(16,38,31,.4);border-width:1px 0 0}.themes li:last-child{border-bottom-width:1px}
+.halo{background:radial-gradient(circle at 40% 40%,rgba(255,244,205,.95),rgba(255,214,140,.35) 55%,transparent 72%);opacity:1;animation:drift 20s ease-in-out infinite alternate}
+.how-s{background:linear-gradient(#FF8A80,#FFC4AE 11%,#FFE9DA 26%,#FDF8F1 48%)}
+.steps::after{background:linear-gradient(#FFC46E,#FF7F66,#1B6660)}
+
+.orb,.orb:nth-child(3n+1){background:var(--g-moon)}
+.orb:nth-child(3n+2){background:var(--g-sun)}
+.orb:nth-child(3n){background:radial-gradient(circle at 34% 24%,#4DB3A6,#1B6660 55%,#0E403C);box-shadow:none;color:#fff}
+.orb:focus-visible{outline-color:#fff}
+
+/* горизонт: світла секція сходить дугою */
+.rise{--h:clamp(2rem,7vw,7rem);border-radius:50% 50% 0 0/var(--h) var(--h) 0 0;margin-top:calc(var(--h)*-1);z-index:2}
+.who-s{background:linear-gradient(172deg,#D3ECE3,#F4F1E4 44%,#FFDCCD)}
+.teach li{background:rgba(255,255,255,.7)}
+.revs-s{background:linear-gradient(#FFDCCD,#FDF8F1 45%,#FFD9B4 78%,#FF9F7C);padding-bottom:calc(var(--sect) + 7vw)}
+#offer{background:linear-gradient(#12504A,#0A2C2A 45%);box-shadow:0 -30px 90px rgba(255,214,150,.75)}
+.years b{background:linear-gradient(95deg,#1B6660,#D9604F);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.04em;padding:.04em .05em .04em 0}
+.rev{background:linear-gradient(150deg,#fff,#D3ECE3)}
+.rev:nth-child(2){background:linear-gradient(150deg,#FFE0A0,#FFA468 60%,#FF8A78)}
+.rev:nth-child(3){background:var(--g-night);color:#fff}
+.core{background:var(--g-sun);box-shadow:0 0 120px rgba(255,132,96,.5)}
+.faq-s{background:linear-gradient(#FDF8F1,#E3F1EA 48%,#FFE2D0)}
+details,details:last-child{border-color:rgba(16,38,31,.4);border-width:1px 0 0;border-style:solid}details:last-child{border-bottom-width:1px}
+summary i::before{background:linear-gradient(140deg,#4DB3A6,#0F4742)}summary i::after{background:var(--g-sun);mix-blend-mode:normal;opacity:.9}
+.fin{background:linear-gradient(#FFE2D0,#FFCB8C 24%,#FF9F6C 64%,#F57C80)}
+footer.legal{background:linear-gradient(#0F4742,#0A2C2A 60%)}
+dialog{background:linear-gradient(165deg,#FDF8F1 40%,#FFE2D0)}
+.dlg .eye{background:var(--g-sun)}
+.help{background:linear-gradient(150deg,#fff,#E0F2EA)}
+
 /* ---------- поява ---------- */
 .js .reveal{opacity:0;translate:0 34px;transition:opacity .8s,translate .9s var(--ease);transition-delay:var(--d,0ms)}
 .js .reveal.in{opacity:1;translate:none}
@@ -267,10 +337,11 @@ body:has(dialog[open]){overflow:hidden}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="lens" clipPathUnits="objectBoundingBox"><path d="M.5 0A.8333 .5455 0 0 1 .5 1A.8333 .5455 0 0 1 .5 0Z"/></clipPath></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="lens" clipPathUnits="objectBoundingBox"><path d="M.5 0A.8333 .5455 0 0 1 .5 1A.8333 .5455 0 0 1 .5 0Z"/></clipPath><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFE08F"/><stop offset=".5" stop-color="#FFA45F"/><stop offset="1" stop-color="#F56E70"/></linearGradient><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#8FD0C4"/></linearGradient></svg>
 
 <main>
 <section class="hero dark" aria-label="Перший екран">
+  <div class="aura" aria-hidden="true"><i data-bleed></i><i data-bleed></i><i data-bleed></i></div>
   <div class="wrap top"><span>Ольга Ковальчук</span><span>Онлайн-програма</span></div>
   <div class="wrap hero-in">
     <h1><span>Мама</span><span class="dash">–</span><span>Тато</span></h1>
@@ -289,6 +360,8 @@ body:has(dialog[open]){overflow:hidden}
   </div>
 </section>
 
+<div class="dawn" aria-hidden="true"></div>
+
 <section class="eclipse" id="eclipse" aria-label="Вплив мами і тата">
   <div class="pin">
     <div class="sky" aria-hidden="true"><i class="a" data-bleed></i><i class="b" data-bleed></i><b>ви</b></div>
@@ -300,14 +373,14 @@ body:has(dialog[open]){overflow:hidden}
   </div>
 </section>
 
-<section class="sect moonbg" aria-label="Кому потрібна програма" style="overflow:visible">
+<section class="sect know-s" aria-label="Кому потрібна програма" style="overflow:visible">
   <div class="wrap know">
     <div class="know-l">
       <h2 class="reveal">Що з цього про вас?</h2>
       <p class="lead reveal" style="margin-top:1.25rem">Торкніться ситуацій, у яких упізнаєте себе.</p>
     </div>
     <div class="gauge" aria-live="polite">
-      <svg viewBox="-52 -52 104 104" aria-hidden="true"><circle r="50" fill="#0D3329"/><path id="lit" fill="#FF9438" d=""/></svg>
+      <svg viewBox="-52 -52 104 104" aria-hidden="true"><circle r="50" fill="#0F4742"/><path id="lit" fill="url(#gs)" d=""/></svg>
       <p id="count">Відгукнулось: 0 з 15</p>
     </div>
     <div class="know-r">
@@ -337,7 +410,7 @@ body:has(dialog[open]){overflow:hidden}
   </div>
 </section>
 
-<section class="sect" aria-label="Як проходить програма">
+<section class="sect how-s" aria-label="Як проходить програма">
   <div class="wrap how">
     <!-- ФОТО 2: замінити div.ph на <img src="images/practice.jpg" alt="..." width="1200" height="1500" loading="lazy"> -->
     <figure class="slot reveal"><div class="ph" style="height:100%">Фото: Ольга під час практики або робота з воркбуком</div></figure>
@@ -353,16 +426,19 @@ body:has(dialog[open]){overflow:hidden}
   </div>
 </section>
 
-<section class="sect dark" aria-label="Які зміни можливі" style="padding-bottom:calc(var(--sect)*1.9)">
+<div class="dusk" aria-hidden="true"></div>
+
+<section class="sect dark" aria-label="Які зміни можливі" style="padding-top:2rem;padding-bottom:calc(var(--sect)*1.9 + 5vw)">
+  <div class="aura" aria-hidden="true"><i data-bleed></i><i data-bleed></i><i data-bleed></i></div>
   <div class="wrap">
     <h2 class="reveal" style="max-width:15ch">Де ви можете відчути зміни</h2>
     <p class="lead reveal" style="margin-top:1.25rem">Натисніть на сферу, щоб побачити, до чого веде постійна робота з практиками.</p>
     <div class="orbs reveal" id="orbs"></div>
-    <p class="note">Програма освітня. Результат залежить від вашої роботи, гарантій ми не даємо.</p>
+    <p class="note">Програма освітня. Результат залежить від вашої роботи.</p>
   </div>
 </section>
 
-<section class="sect moonbg" aria-label="Про авторку" style="overflow:visible">
+<section class="sect who-s rise" aria-label="Про авторку" style="overflow:visible">
   <div class="wrap who">
     <div class="who-ph">
       <!-- ФОТО 3: замінити div.ph на <img src="images/olga.jpg" alt="Ольга Ковальчук" width="1000" height="1528" loading="lazy"> -->
@@ -380,7 +456,7 @@ body:has(dialog[open]){overflow:hidden}
   </div>
 </section>
 
-<section class="sect" aria-label="Відгуки">
+<section class="sect revs-s" aria-label="Відгуки">
   <div class="wrap">
     <h2 class="reveal" style="max-width:14ch">Що пишуть учасниці</h2>
     <div class="revs" tabindex="0" role="region" aria-label="Відгуки, гортайте вбік">
@@ -392,7 +468,8 @@ body:has(dialog[open]){overflow:hidden}
   </div>
 </section>
 
-<section class="sect dark" id="offer" aria-label="Вартість програми">
+<section class="sect dark rise" id="offer" aria-label="Вартість програми" style="padding-bottom:3rem">
+  <div class="aura" aria-hidden="true"><i data-bleed></i><i data-bleed></i><i data-bleed></i></div>
   <div class="wrap offer">
     <div class="year" id="year">
       <svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="172" fill="none" stroke="#E3EADF" stroke-opacity=".3"/><g class="ring" id="ring"></g></svg>
@@ -411,7 +488,6 @@ body:has(dialog[open]){overflow:hidden}
         <!-- ОПЛАТА: замінити href на посилання оплати 500 € і прибрати рядок про менеджера -->
         <a class="btn" data-cta href="https://t.me/okacademyonline" target="_blank" rel="noopener">Доєднатися за 500 €</a>
         <p>Оформити участь допоможе менеджер у Telegram.</p>
-        <p class="back14"><b>14 днів на рішення.</b> Не почали навчання: повернемо 100%. Почали, але не підійшло: 50%.</p>
         <button class="link" type="button" data-open="pay">Як проходить оплата</button>
         <p class="agree">Оплачуючи участь, ви погоджуєтесь із <a href="../oferta/index.html" target="_blank" rel="noopener">договором оферти</a> та <a href="../policy/index.html" target="_blank" rel="noopener">політикою конфіденційності</a>.</p>
       </div>
@@ -419,7 +495,9 @@ body:has(dialog[open]){overflow:hidden}
   </div>
 </section>
 
-<section class="sect moonbg" aria-label="Запитання">
+<div class="dawn" aria-hidden="true"></div>
+
+<section class="sect faq-s" aria-label="Запитання" style="padding-top:2rem">
   <div class="wrap faq">
     <div>
       <h2 class="reveal">Перш ніж почати</h2>
@@ -430,7 +508,6 @@ body:has(dialog[open]){overflow:hidden}
       <details><summary>Скільки часу діє доступ?<i></i></summary><p>Рік. За цей час можна пройти програму у своєму темпі й повертатися до уроків і практик.</p></details>
       <details><summary>Як проходить навчання?<i></i></summary><p>Самостійно, в особистому кабінеті на <a href="https://okacademy.kwiga.com/" target="_blank" rel="noopener">нашій платформі</a>. Порядок практик підказує дорожня карта.</p></details>
       <details><summary>Чим можна оплатити?<i></i></summary><p>Карткою Visa або Mastercard будь-якої країни, крім рф, а також через Apple Pay чи Google Pay. Кошти знімаються в гривнях за курсом євро на момент оплати.</p></details>
-      <details><summary>Чи можна повернути гроші?<i></i></summary><p>Так, протягом 14 днів від оплати. Якщо ви ще не почали навчання, повернемо всю суму. Якщо почали й вам не підійшло, повернемо 50%. Напишіть нам на <a href="mailto:info@okacademy.online">info@okacademy.online</a>.</p></details>
       <details><summary>Що буде після оплати?<i></i></summary><p>Одразу прийде підтвердження від платіжної системи, а протягом 30 хвилин лист із підтвердженням. Логін і пароль надходять при першій реєстрації. Після входу ви побачите продукт «Програма МАМА-ТАТО».</p></details>
       <details><summary>Що робити, якщо лист не прийшов?<i></i></summary><p>Запросіть новий пароль на <a href="https://okacademy.kwiga.com/" target="_blank" rel="noopener">сторінці платформи</a> або напишіть нам у Telegram чи на <a href="mailto:info@okacademy.online">info@okacademy.online</a>.</p></details>
     </div>
@@ -454,7 +531,7 @@ body:has(dialog[open]){overflow:hidden}
       <a href="https://t.me/okacademyonline">Telegram</a><a href="https://www.instagram.com/olga.kovalchuk_/">Instagram</a><a href="mailto:info@okacademy.online">info@okacademy.online</a>
       <a href="../oferta/index.html" target="_blank" rel="noopener">Договір оферти</a><a href="../policy/index.html" target="_blank" rel="noopener">Політика конфіденційності</a>
     </nav>
-    <small>Ми не даємо жодних гарантій, що ви досягнете певних результатів за допомогою наших інструментів, стратегій або інформації. Усі продукти й сервіси компанії призначені для освітніх цілей. Ви несете відповідальність за свої дії та результати. Реєструючись на цьому сайті, ви знімаєте з нас відповідальність за ваші дії та результати.</small>
+    <small>Програма освітня. Результат залежить від вашої роботи.</small>
     <small>Усі права захищені. Копіювання матеріалів дозволяється тільки з погодження правовласників.</small>
   </div>
 </footer>
@@ -489,10 +566,10 @@ body:has(dialog[open]){overflow:hidden}
     const k = Math.cos(2 * Math.PI * f), rx = Math.abs(k) * r, w = f < .5;
     return `M0 ${-r}A${r} ${r} 0 0 ${w ? 1 : 0} 0 ${r}A${rx} ${r} 0 0 ${(k > 0) === w ? 0 : 1} 0 ${-r}Z`;
   };
-  $$('svg[data-phase]').forEach(s => s.innerHTML = `<circle r="50" fill="#17483A" stroke="#6F9382" stroke-width="2"/><path fill="#FF9438" d="${phase(+s.dataset.phase)}"/>`);
+  $$('svg[data-phase]').forEach(s => s.innerHTML = `<circle r="50" fill="#1B6660"/><path fill="url(#gs)" d="${phase(+s.dataset.phase)}"/>`);
   $('#ring').innerHTML = Array.from({ length: 12 }, (_, i) => {
     const a = i / 12 * 2 * Math.PI - Math.PI / 2;
-    return `<g class="mo" style="--i:${i}" transform="translate(${200 + 172 * Math.cos(a)} ${200 + 172 * Math.sin(a)})"><circle r="21" fill="#17483A" stroke="#E3EADF" stroke-opacity=".45"/><path fill="#E3EADF" d="${phase((i + 1) / 13, 21)}"/></g>`;
+    return `<g class="mo" style="--i:${i}" transform="translate(${200 + 172 * Math.cos(a)} ${200 + 172 * Math.sin(a)})"><circle r="21" fill="#12504A" stroke="#BFE5DB" stroke-opacity=".5"/><path fill="url(#gm)" d="${phase((i + 1) / 13, 21)}"/></g>`;
   }).join('');
 
   // Ситуації
