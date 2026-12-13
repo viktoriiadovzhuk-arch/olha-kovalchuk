@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Мама–Тато — онлайн-програма Ольги Ковальчук</title>
+<meta name="description" content="Глибинна робота над собою: уроки, практики й воркбук про вплив батьківських програм на ваше життя. Доступ на рік, 500 €.">
+<meta property="og:title" content="Мама–Тато — онлайн-програма Ольги Ковальчук">
+<meta property="og:description" content="Уроки, практики й воркбук про вплив батьківських програм на ваше життя. Доступ на рік, 500 €.">
+<meta property="og:type" content="website">
+<!-- Коли буде фото: <meta property="og:image" content="https://ДОМЕН/mamapapa/images/og.jpg"> -->
+<meta name="theme-color" content="#0D3329">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='16' r='11' fill='%23E3EADF'/%3E%3Ccircle cx='20' cy='16' r='11' fill='%23FF9438' fill-opacity='.88'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Yeseva+One&display=swap" rel="stylesheet">
+<!-- Meta Pixel / GA4 сюди -->
+<style>
+:root{
+  --pine:#0D3329; --pine-2:#17483A; --moon:#E3EADF; --paper:#F7F4EA; --sun:#FF9438; --sun-2:#FFB36B;
+  --ink:#10261F; --soft:#3E544B; --line:rgba(16,38,31,.2);
+  --display:"Yeseva One",Georgia,serif; --body:"Commissioner",system-ui,sans-serif;
+  --fs-h2:clamp(2.25rem,min(8.6vw,9vh),5.25rem);
+  --fs-h3:clamp(1.3rem,4.6vw,1.9rem);
+  --fs-body:clamp(1.0625rem,1.15vw,1.2rem);
+  --gutter:clamp(1.25rem,4.5vw,5rem);
+  --sect:clamp(4.75rem,10vw,9rem);
+  --ease:cubic-bezier(.2,.75,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--fs-body)/1.5 var(--body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance}
+h2{font-size:var(--fs-h2);line-height:1.04;letter-spacing:-.015em}
+h3{font-size:var(--fs-h3);line-height:1.15}
+p{max-width:58ch;text-wrap:pretty}
+.wrap{width:min(100%,1500px);margin-inline:auto;padding-inline:var(--gutter)}
+.sect{position:relative;padding-block:var(--sect);overflow-x:clip}
+.dark{background:var(--pine);color:var(--moon)}
+.moonbg{background:var(--moon)}
+.sunbg{background:var(--sun)}
+.lead{font-size:clamp(1.125rem,1.5vw,1.4rem);line-height:1.45}
+:focus-visible{outline:3px solid var(--sun);outline-offset:4px;border-radius:4px}
+.sunbg :focus-visible{outline-color:var(--pine)}
+
+/* кнопка: пігулка, всередині сходить диск */
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:.95em 1.9em;border:0;border-radius:99px;background:var(--sun);color:var(--ink);font:700 1.0625rem/1.15 var(--body);text-decoration:none;text-align:center}
+.btn::before{content:"";position:absolute;z-index:-1;left:50%;top:100%;width:130%;aspect-ratio:1;border-radius:50%;background:#fff;translate:-50% 8%;transition:translate .55s var(--ease)}
+.sunbg .btn{background:var(--pine);color:#fff}.sunbg .btn::before{background:var(--pine-2)}
+@media (hover:hover){.btn:hover::before{translate:-50% -62%}}
+.link{display:inline-flex;align-items:center;min-height:48px;background:none;border:0;padding:0;font-weight:600;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1.5px}
+
+/* форма-перетин для фото */
+.lens{clip-path:url(#lens);aspect-ratio:1.2/1.833;overflow:hidden;background:var(--pine-2)}
+.lens img,.slot img{width:100%;height:100%;object-fit:cover}
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;padding:1rem 18%;font:500 .875rem/1.4 var(--body);color:var(--moon);background:linear-gradient(160deg,#1E5646,#0F3B30)}
+
+/* ---------- 1. перший екран ---------- */
+.hero{--R:min(36vw,19.5svh);min-height:100svh;display:flex;flex-direction:column;padding:1.1rem 0 1.5rem;overflow:clip;position:relative}
+.hero .top{display:flex;justify-content:space-between;gap:1rem;font-weight:600;font-size:.9375rem}
+.hero-in{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:.9rem;align-items:center;text-align:center}
+h1{font-size:min(16.2vw,13svh);line-height:1;letter-spacing:-.025em;white-space:nowrap}
+.stage{position:relative;width:calc(var(--R)*2.8);height:calc(var(--R)*2);flex:none}
+.disc{position:absolute;top:0;width:calc(var(--R)*2);aspect-ratio:1;border-radius:50%}
+.disc.m{left:0;background:var(--moon)}
+.disc.s{right:0;background:var(--sun)}
+.stage .lens{position:absolute;left:50%;top:50%;width:calc(var(--R)*1.2);translate:-50% -50%}
+.orbit{position:absolute;left:50%;top:50%;width:calc(var(--R)*2.5);aspect-ratio:1;translate:-50% -50%;border:1px solid rgba(227,234,223,.22);border-radius:50%;animation:spin 46s linear infinite}
+.orbit::after{content:"";position:absolute;left:14.6%;top:14.6%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--sun-2)}
+.float{position:absolute;z-index:3;background:var(--paper);color:var(--ink);border-radius:99px;padding:.6em 1.05em;font:700 .875rem/1.15 var(--body);white-space:nowrap}
+.f1{left:5%;bottom:1%}.f2{right:6%;top:3%}
+.hero .buy{display:flex;flex-direction:column;align-items:center;gap:.15rem}
+.hero .lead{max-width:34ch}
+.hero .link{min-height:44px}
+@keyframes spin{to{rotate:360deg}}
+@keyframes bob{50%{transform:translateY(-9px)}}
+@keyframes fromL{from{translate:-70vw 0}}
+@keyframes fromR{from{translate:70vw 0}}
+@keyframes open{from{scale:0 1;opacity:0}}
+@keyframes up{from{opacity:0;translate:0 26px}}
+@keyframes pop{from{opacity:0;scale:.5}}
+.disc.m{animation:fromL 1.5s var(--ease) both}.disc.s{animation:fromR 1.5s var(--ease) both}
+.stage .lens{animation:open .9s 1.05s var(--ease) both}
+.hero h1{animation:up .9s .15s var(--ease) both}.hero .lead{animation:up .8s .5s var(--ease) both}.hero .buy{animation:up .8s .65s var(--ease) both}
+.float{animation:pop .5s 1.7s var(--ease) both,bob 5s 2.2s ease-in-out infinite}.f2{animation-delay:1.9s,2.6s}
+@media (min-width:1000px){
+  .hero{--R:min(16.5vw,35svh,19rem);padding-top:1.75rem}
+  .hero-in{display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto auto auto 1fr;column-gap:2vw;row-gap:1.75rem;justify-items:start;text-align:left;align-items:end}
+  h1{grid-row:2;white-space:normal;font-size:min(13vw,24svh,14rem);line-height:.98}
+  h1 span{display:block} h1 .dash{display:none}
+  .hero .lead{grid-row:3}.hero .buy{grid-row:4;white-space:nowrap;flex-direction:row;gap:1.75rem}
+  .stage{grid-column:2;grid-row:1/-1;align-self:center;margin-right:calc(var(--gutter)*-.4)}
+  .float{font-size:1rem}.f1{left:-2%}.f2{right:-2%}.orbit{width:calc(var(--R)*3.3)}
+}
+
+/* ---------- 2. затемнення на скролі ---------- */
+.eclipse{height:340vh;position:relative;background:var(--paper)}
+.pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(1.25rem,4svh,3rem);overflow:clip;padding-block:1.5rem}
+.sky{--D:min(62vw,40svh);position:relative;height:var(--D);width:100%}
+.sky i{position:absolute;left:50%;top:0;width:var(--D);height:var(--D);margin-left:calc(var(--D)/-2);border-radius:50%;mix-blend-mode:multiply;will-change:transform}
+.sky .a{background:#BFD0C0;transform:translateX(calc((1 - var(--p,1))*-75vw - var(--D)*.21))}
+.sky .b{background:var(--sun);transform:translateX(calc((1 - var(--q,1))*75vw + var(--D)*.21))}
+.sky b{position:absolute;left:50%;top:50%;translate:-50% -50%;font:400 clamp(2rem,5vw,4rem)/1 var(--display);color:var(--ink);opacity:var(--you,1)}
+.says{position:relative;min-height:15.5rem}
+.says>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1rem}
+.js .says>div{position:absolute;inset:0;opacity:0;transform:translateY(22px);transition:opacity .45s,transform .6s var(--ease);visibility:hidden}
+.js .says>div.on{opacity:1;transform:none;visibility:visible}
+.says h2{max-width:17ch}
+html:not(.js) .eclipse,html:not(.js) .pin{height:auto;position:relative}
+@media (min-width:1000px){.sky{--D:min(34vw,48svh)}.says{min-height:15rem}}
+
+/* ---------- 3. впізнавання ---------- */
+.know{display:grid;gap:2rem}
+.gauge{display:flex;align-items:center;gap:1.1rem;position:sticky;top:0;z-index:4;background:var(--moon);padding-block:.75rem}
+.gauge svg{width:72px;flex:none}
+.gauge p{font-weight:600;line-height:1.3}
+.gauge #lit{transition:d .5s}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.chip{border:1.5px solid var(--ink);background:none;border-radius:1.75rem;padding:.8rem 1.25rem;min-height:52px;text-align:left;line-height:1.3;transition:background .25s,color .25s,scale .25s var(--ease)}
+.chip[aria-pressed=true]{background:var(--pine);color:#fff;border-color:var(--pine)}
+.chip:active{scale:.96}
+@media (hover:hover){.chip:hover{background:var(--paper)}.chip[aria-pressed=true]:hover{background:var(--pine-2)}}
+.know-end{display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem 2rem;margin-top:.5rem}
+@media (min-width:1000px){
+  .know{grid-template-columns:5fr 7fr;grid-template-rows:auto 1fr auto;gap:2rem 5vw}
+  .know-l{grid-area:1/1}.know-r{grid-area:1/2/3/3}.know-end{grid-area:3/2}
+  .gauge{grid-area:2/1;align-self:start;top:3rem}.gauge svg{width:150px}.gauge p{font-size:1.3rem}
+  .chip{font-size:1.15rem}
+}
+
+/* ---------- 4. теми ---------- */
+.themes{display:grid;gap:2.5rem}
+.themes li{border-top:1.5px solid var(--ink);padding:1.15rem 0;font:400 clamp(1.35rem,2.5vw,2.3rem)/1.18 var(--display);text-wrap:balance;transition:padding .45s var(--ease)}
+.themes li:last-child{border-bottom:1.5px solid var(--ink)}
+.halo{position:absolute;right:-22vw;top:-12vw;width:60vw;aspect-ratio:1;border-radius:50%;background:var(--sun-2);opacity:.55}
+@media (hover:hover){.themes li:hover{padding-left:1.5rem}}
+@media (min-width:1000px){.themes{grid-template-columns:5fr 7fr;gap:5vw}.themes h2{position:sticky;top:4rem}}
+
+/* ---------- 5. як проходить ---------- */
+.how{display:grid;gap:2.5rem}
+.slot{position:relative;overflow:hidden;background:var(--pine-2)}
+.how .slot{aspect-ratio:4/3;border-radius:50vw 50vw 0 0}
+.steps{position:relative;display:grid;gap:2.25rem}
+.steps::before{content:"";position:absolute;left:27px;top:20px;bottom:40px;width:2px;background:var(--line)}
+.steps::after{content:"";position:absolute;left:27px;top:20px;bottom:40px;width:2px;background:var(--sun);transform-origin:top;scale:1 var(--s,1)}
+.steps li{position:relative;z-index:1;display:grid;grid-template-columns:56px 1fr;gap:1.25rem}
+.steps svg{width:56px}
+.steps h3{margin-bottom:.4rem}
+@media (min-width:1000px){.how{grid-template-columns:5fr 6fr;gap:7vw;align-items:center}.how .slot{aspect-ratio:4/5}.how h2{margin-bottom:3rem}}
+.how h2{margin-bottom:2.25rem}
+
+/* ---------- 6. сфери ---------- */
+.orbs{display:flex;flex-wrap:wrap;justify-content:center;margin-top:2.5rem}
+.orb{width:47vw;max-width:17rem;aspect-ratio:1;border:0;border-radius:50%;margin:-.6rem -.35rem;padding:1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;font:400 clamp(1.15rem,5vw,1.5rem)/1.1 var(--display);color:var(--ink);background:var(--moon);mix-blend-mode:normal;transition:scale .45s var(--ease)}
+.orb:nth-child(3n+2){background:var(--sun)}
+.orb:nth-child(3n){background:var(--pine-2);color:var(--moon);box-shadow:inset 0 0 0 1.5px var(--moon)}
+.orb span{font:600 .9375rem/1.2 var(--body);text-decoration:underline;text-underline-offset:.25em}
+.orb:focus-visible{outline-offset:-8px;border-radius:50%}
+@media (hover:hover){.orb:hover{scale:1.08;z-index:2}}
+@media (min-width:1000px){.orbs{flex-wrap:nowrap;margin-top:4.5rem}.orb{width:calc((100% + 6rem)/7);max-width:none;margin:0 -.5rem;font-size:clamp(1.05rem,1.45vw,1.6rem)}.orb:nth-child(even){translate:0 4.5rem}.orbs{padding-bottom:4.5rem}}
+.note{font-size:1rem;opacity:.86;margin-top:2.5rem}
+
+/* ---------- 7. авторка ---------- */
+.who{display:grid;gap:2.5rem}
+.who-ph{position:relative;display:flex;justify-content:center;margin-top:calc(var(--sect)*-1.35);z-index:2}
+.who-ph .lens{width:min(70vw,21rem)}
+.who-tx>*+*{margin-top:1.25rem}
+.who-tx .years{margin-top:2rem}.years{display:flex;align-items:center;gap:1rem;font-weight:600}
+.years b{font:400 clamp(4.5rem,18vw,9rem)/.9 var(--display)}
+.teach{display:flex;flex-wrap:wrap;gap:.5rem}
+.teach li{background:var(--paper);border-radius:99px;padding:.55rem 1.1rem;font-weight:600}
+@media (min-width:1000px){.who{grid-template-columns:5fr 7fr;gap:5vw;align-items:start}.who-ph{margin-top:calc(var(--sect)*-1.6)}.who-ph .lens{width:min(32vw,29rem)}}
+
+/* ---------- 8. відгуки ---------- */
+.revs{display:flex;gap:1rem;margin-top:2.5rem;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter)*-1);padding:0 var(--gutter) 1rem;scrollbar-width:none}
+.rev{flex:0 0 84%;scroll-snap-align:center;background:var(--moon);border-radius:2rem 2rem 2rem 0;padding:1.75rem 1.5rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem}
+.rev:nth-child(2){background:var(--sun);border-radius:2rem 2rem 0 2rem}
+.rev:nth-child(3){background:var(--pine);color:var(--moon)}
+.rev p{font-size:1.15rem;line-height:1.45}
+.rev footer{font-size:.9375rem;font-weight:600}
+@media (min-width:1000px){.revs{overflow:visible;gap:1.5rem;align-items:start;margin-inline:0;padding-inline:0}.rev{flex:1;padding:2.5rem 2.25rem}.rev:nth-child(2){margin-top:4rem}.rev:nth-child(3){margin-top:1.5rem}.rev p{font-size:1.3rem}}
+
+/* ---------- 9. офер: рік із 12 місяців ---------- */
+.offer{display:grid;gap:2.5rem}
+.year{position:relative;width:min(100%,38rem);margin-inline:auto;aspect-ratio:1}
+.year svg{width:100%;height:100%;overflow:visible}
+.year .ring{transform-origin:200px 200px;animation:spin 120s linear infinite}
+.js .year .mo{opacity:0;transition:opacity .5s calc(var(--i)*90ms)}
+.js .year.in .mo{opacity:1}
+.core{position:absolute;inset:19%;border-radius:50%;background:var(--sun);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:scale 1s var(--ease)}
+.js .year:not(.in) .core{scale:.55}
+.core strong{font:400 clamp(3.6rem,17vw,8rem)/1 var(--display);letter-spacing:-.03em;white-space:nowrap}
+.core span{font-weight:700;line-height:1.25;font-size:clamp(1rem,1.6vw,1.3rem)}
+.pack li{display:grid;grid-template-columns:30px 1fr;gap:1rem;padding:1rem 0;border-top:1px solid rgba(227,234,223,.3);line-height:1.4}
+.pack svg{width:30px;margin-top:.05em}
+.pack b{display:block;font:400 1.35rem/1.2 var(--display);margin-bottom:.2rem}
+.offer-cta{margin-top:1.75rem;display:flex;flex-direction:column;gap:.5rem}
+.offer-cta p{font-size:1rem}
+@media (min-width:1000px){.offer{grid-template-columns:1fr 1fr;gap:6vw;align-items:center}.offer h2{margin-bottom:2rem}.year{margin-left:-4vw;width:calc(100% + 4vw);max-width:44rem}.offer-cta{align-items:flex-start}.offer-tx{order:2}}
+.offer h2{margin-bottom:1.5rem}
+
+/* ---------- 10. питання ---------- */
+.faq{display:grid;gap:2rem}
+details{border-top:1.5px solid var(--ink)}
+details:last-child{border-bottom:1.5px solid var(--ink)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1.25rem;min-height:68px;padding:1rem 0;font:400 clamp(1.2rem,1.9vw,1.6rem)/1.2 var(--display)}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;position:relative;width:44px;height:28px}
+summary i::before,summary i::after{content:"";position:absolute;top:0;width:28px;height:28px;border-radius:50%;transition:translate .5s var(--ease)}
+summary i::before{left:0;background:var(--pine)}summary i::after{right:0;background:var(--sun);mix-blend-mode:multiply}
+details[open] summary i::before{translate:8px 0}details[open] summary i::after{translate:-8px 0}
+details p{padding-bottom:1.4rem}details p a{display:inline-block;padding-block:.7rem;margin-block:-.7rem}
+@media (min-width:1000px){.faq{grid-template-columns:5fr 7fr;gap:5vw}}
+.faq .link{margin-top:.75rem}
+.faq .sup{margin-top:1.25rem}
+
+/* ---------- 11. фінал ---------- */
+.fin{text-align:center;padding-block:clamp(6rem,14vw,11rem)}
+.fin .wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:1.75rem}
+.fin h2{font-size:clamp(2.7rem,min(11vw,13vh),7.5rem);max-width:12ch}
+footer.legal{background:var(--pine);color:var(--moon);padding-block:3rem 7.5rem;font-size:1rem}
+.legal .cols{display:grid;gap:1.5rem}
+.legal nav{display:flex;flex-wrap:wrap;gap:0 1.75rem}
+.legal nav a{display:inline-flex;align-items:center;min-height:44px}
+.legal small{display:block;font-size:.875rem;line-height:1.5;opacity:.86;max-width:95ch}
+
+/* ---------- спливні елементи ---------- */
+.sticky-cta{position:fixed;inset:auto 0 0;z-index:40;padding:.7rem var(--gutter) calc(.7rem + env(safe-area-inset-bottom));transform:translateY(calc(100% + 2rem));transition:transform .45s var(--ease);visibility:hidden}
+.sticky-cta.on{transform:none;visibility:visible}
+.sticky-cta .btn{width:100%;box-shadow:0 8px 28px rgba(13,51,41,.35)}
+@media (min-width:1000px){.sticky-cta{inset:auto 1.75rem 1.75rem auto;padding:0}}
+.help{position:fixed;z-index:41;left:var(--gutter);right:var(--gutter);bottom:calc(5.75rem + env(safe-area-inset-bottom));max-width:23rem;background:var(--paper);color:var(--ink);border-radius:1.6rem 1.6rem 1.6rem 0;padding:1.2rem 3.5rem .8rem 1.35rem;box-shadow:0 14px 44px rgba(13,51,41,.32);transform:translateY(40px) scale(.92);transform-origin:0 100%;opacity:0;visibility:hidden;transition:transform .5s var(--ease),opacity .35s,visibility .5s}
+.help.on{transform:none;opacity:1;visibility:visible}
+.help b{font:400 1.3rem/1.2 var(--display)}
+.x{position:absolute;right:.5rem;top:.5rem;width:44px;height:44px;border:0;background:none;font-size:1.6rem;line-height:1}
+@media (min-width:1000px){.help{left:1.75rem;right:auto;bottom:1.75rem}}
+dialog{border:0;padding:0;color:var(--ink);background:var(--paper);width:min(100%,36rem);max-width:none;max-height:88svh;overflow:auto;overscroll-behavior:contain;margin:auto auto 0;border-radius:2.25rem 2.25rem 0 0}
+dialog::backdrop{background:rgba(6,26,20,.72)}
+dialog[open]{animation:sheet .55s var(--ease)}dialog[open]::backdrop{animation:fade .35s}
+@keyframes sheet{from{translate:0 60%;opacity:0}}@keyframes fade{from{opacity:0}}
+@media (min-width:700px){dialog{margin:auto;border-radius:2.25rem}@keyframes sheet{from{scale:.86;opacity:0}}}
+.dlg{position:relative;padding:2rem 1.5rem calc(1.75rem + env(safe-area-inset-bottom));overflow:hidden}
+.dlg .eye{position:absolute;right:-4.5rem;top:-7rem;width:13rem;aspect-ratio:1;border-radius:50%;background:var(--sun)}
+.dlg .x{z-index:2;right:.9rem;top:.9rem}
+.dlg h2{position:relative;font-size:clamp(2.1rem,8vw,3rem);padding-right:5.5rem;margin-bottom:1.5rem;min-height:3.4rem}
+.dlg li{border-top:1px solid var(--line);padding:.95rem 0;font-size:1.125rem;line-height:1.4}
+.dlg nav{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding-top:.75rem}
+@media (min-width:700px){.dlg{padding:2.75rem}}
+body:has(dialog[open]){overflow:hidden}
+
+/* ---------- поява ---------- */
+.js .reveal{opacity:0;translate:0 34px;transition:opacity .8s,translate .9s var(--ease);transition-delay:var(--d,0ms)}
+.js .reveal.in{opacity:1;translate:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after,::backdrop{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;translate:none}
+  .eclipse{height:auto}.pin{position:relative;height:auto;padding-block:var(--sect)}
+  .js .says{min-height:0}.js .says>div{position:static;opacity:1;visibility:visible;transform:none;margin-bottom:3rem}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="lens" clipPathUnits="objectBoundingBox"><path d="M.5 0A.8333 .5455 0 0 1 .5 1A.8333 .5455 0 0 1 .5 0Z"/></clipPath></svg>
+
+<main>
+<section class="hero dark" aria-label="Перший екран">
+  <div class="wrap top"><span>Ольга Ковальчук</span><span>Онлайн-програма</span></div>
+  <div class="wrap hero-in">
+    <h1><span>Мама</span><span class="dash">–</span><span>Тато</span></h1>
+    <div class="stage">
+      <div class="orbit" data-bleed aria-hidden="true"></div>
+      <div class="disc m" aria-hidden="true"></div><div class="disc s" aria-hidden="true"></div>
+      <!-- ФОТО 1: замінити div.ph на <img src="images/hero.jpg" alt="Ольга Ковальчук" width="1000" height="1528" fetchpriority="high"> -->
+      <div class="lens"><div class="ph" style="height:100%">Фото Ольги, портрет</div></div>
+      <span class="float f1">Доступ на рік</span><span class="float f2">500 €</span>
+    </div>
+    <p class="lead">Глибинна робота з програмами, які батьки несвідомо заклали у ваше життя.</p>
+    <div class="buy" data-cta-zone>
+      <a class="btn" href="#offer">Хочу на програму</a>
+      <a class="link" href="#themes">Детальніше про програму</a>
+    </div>
+  </div>
+</section>
+
+<section class="eclipse" id="eclipse" aria-label="Вплив мами і тата">
+  <div class="pin">
+    <div class="sky" aria-hidden="true"><i class="a" data-bleed></i><i class="b" data-bleed></i><b>ви</b></div>
+    <div class="wrap" style="flex:none"><div class="says">
+      <div class="on"><h2>Є мамине</h2><p class="lead">Її страхи, образи й недомовленості можуть жити у ваших рішеннях і стосунках.</p></div>
+      <div><h2>Є татове</h2><p class="lead">Чи винні батьки у проблемах нашого життя? На програмі розберемо це чесно.</p></div>
+      <div><h2>І є ви, на перетині</h2><p class="lead">Прийняти своїх батьків означає дати собі рости далі.</p></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="sect moonbg" aria-label="Кому потрібна програма" style="overflow:visible">
+  <div class="wrap know">
+    <div class="know-l">
+      <h2 class="reveal">Що з цього про вас?</h2>
+      <p class="lead reveal" style="margin-top:1.25rem">Торкніться ситуацій, у яких упізнаєте себе.</p>
+    </div>
+    <div class="gauge" aria-live="polite">
+      <svg viewBox="-52 -52 104 104" aria-hidden="true"><circle r="50" fill="#0D3329"/><path id="lit" fill="#FF9438" d=""/></svg>
+      <p id="count">Відгукнулось: 0 з 15</p>
+    </div>
+    <div class="know-r">
+      <div class="chips" id="chips"></div>
+      <noscript><p>Метушня, тривожність, провина, порівняння себе з іншими, нестача енергії, складні стосунки.</p></noscript>
+    </div>
+    <div class="know-end">
+      <p class="lead">Якщо знаходите себе в цьому списку, вам варто пройти програму й усі її практики.</p>
+      <a class="btn" href="#offer">Подивитись, що входить</a>
+    </div>
+  </div>
+</section>
+
+<section class="sect sunbg" id="themes" aria-label="Про що програма">
+  <div class="halo" data-bleed aria-hidden="true"></div>
+  <div class="wrap themes" style="position:relative">
+    <div><h2 class="reveal">Сім розмов, які ми відкладаємо</h2></div>
+    <ol>
+      <li class="reveal">Як батьківські програми впливають на наше життя</li>
+      <li class="reveal">Чи винні батьки у наших проблемах</li>
+      <li class="reveal">Чому «непропрацьовані» батьки гальмують нас</li>
+      <li class="reveal">Прийняття батьків як опора для росту</li>
+      <li class="reveal">Як працювати з батьками на енергетичному рівні</li>
+      <li class="reveal">Як мама й тато проявлені у вас і що з цим робити</li>
+      <li class="reveal">Практики, що гармонізують вплив мами й тата</li>
+    </ol>
+  </div>
+</section>
+
+<section class="sect" aria-label="Як проходить програма">
+  <div class="wrap how">
+    <!-- ФОТО 2: замінити div.ph на <img src="images/practice.jpg" alt="..." width="1200" height="1500" loading="lazy"> -->
+    <figure class="slot reveal"><div class="ph" style="height:100%">Фото: Ольга під час практики або робота з воркбуком</div></figure>
+    <div>
+      <h2 class="reveal">Від анкети до практик</h2>
+      <ol class="steps" id="steps">
+        <li class="reveal"><svg data-phase=".12" viewBox="-52 -52 104 104" aria-hidden="true"></svg><div><h3>Знаходите стартову точку</h3><p>Заповнюєте анкету й проходите тест, який показує її в цифрах.</p></div></li>
+        <li class="reveal"><svg data-phase=".25" viewBox="-52 -52 104 104" aria-hidden="true"></svg><div><h3>Отримуєте карту й воркбук</h3><p>Дорожня карта веде по практиках, у воркбуку ви їх виконуєте.</p></div></li>
+        <li class="reveal"><svg data-phase=".38" viewBox="-52 -52 104 104" aria-hidden="true"></svg><div><h3>Дивитесь уроки</h3><p>Блоки «Мама» і «Тато» відкриті у вашому кабінеті.</p></div></li>
+        <li class="reveal"><svg data-phase=".5" viewBox="-52 -52 104 104" aria-hidden="true"></svg><div><h3>Робите практики</h3><p>Записи у форматі медитацій. Повертайтесь до них упродовж року.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sect dark" aria-label="Які зміни можливі" style="padding-bottom:calc(var(--sect)*1.9)">
+  <div class="wrap">
+    <h2 class="reveal" style="max-width:15ch">Де ви можете відчути зміни</h2>
+    <p class="lead reveal" style="margin-top:1.25rem">Натисніть на сферу, щоб побачити, до чого веде постійна робота з практиками.</p>
+    <div class="orbs reveal" id="orbs"></div>
+    <p class="note">Програма освітня. Результат залежить від вашої роботи, гарантій ми не даємо.</p>
+  </div>
+</section>
+
+<section class="sect moonbg" aria-label="Про авторку" style="overflow:visible">
+  <div class="wrap who">
+    <div class="who-ph">
+      <!-- ФОТО 3: замінити div.ph на <img src="images/olga.jpg" alt="Ольга Ковальчук" width="1000" height="1528" loading="lazy"> -->
+      <div class="lens"><div class="ph" style="height:100%">Фото Ольги, інший кадр: в русі або з усмішкою</div></div>
+    </div>
+    <div class="who-tx">
+      <h2 class="reveal">Чому я маю право про це говорити</h2>
+      <p class="years reveal"><b>10+</b><span>років вивчаю<br>закони життя й енергії</span></p>
+      <p class="lead reveal">Я Ольга Ковальчук, ментор, тренер і провідник.</p>
+      <p class="reveal">До практик із батьками мене привів невдалий досвід. На сесії спеціалістка підняла всі мої страхи, образи й недомовленості, але не змогла зі мною їх пропрацювати.</p>
+      <p class="reveal">Тож я пішла вчитися до відомих тренерів світу, щоб зрозуміти природу взаємин із батьками. «Мама–Тато» зібрала базові знання, на які я спираюсь у своєму житті.</p>
+      <h3 class="reveal">У кого я вчилась</h3>
+      <ul class="teach reveal"><li>Майкл Роуч</li><li>Тоні Роббінс</li><li>Колін Тіппінг, радикальне прощення</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sect" aria-label="Відгуки">
+  <div class="wrap">
+    <h2 class="reveal" style="max-width:14ch">Що пишуть учасниці</h2>
+    <div class="revs" tabindex="0" role="region" aria-label="Відгуки, гортайте вбік">
+      <!-- Тексти взято зі скрінів на старій сторінці, скорочено через (…) -->
+      <blockquote class="rev reveal"><p>«З чоловіком вчора посварилися із-за чепухи, але я не відчувала образи і обіди, і його прийняла спокійно, це для мене нове. (…) Також мені мама вислала картинки з побажанням гарного дня, такого не було»</p><footer>Учасниця програми, чат</footer></blockquote>
+      <blockquote class="rev reveal" style="--d:120ms"><p>«Прослухала сьогодні тата, це було неймовірно, стільки сили й енергії. Було значно легше, ніж опрацьовувати маму. Було і легше, і тепліше»</p><footer>Учасниця програми, переклад з російської</footer></blockquote>
+      <blockquote class="rev reveal" style="--d:240ms"><p>«З татом також, але є моменти, для яких потрібен час мені. Оля, дякую вам за вашу енергію, яку ми відчуваємо»</p><footer>Учасниця програми, чат</footer></blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="sect dark" id="offer" aria-label="Вартість програми">
+  <div class="wrap offer">
+    <div class="year" id="year">
+      <svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="172" fill="none" stroke="#E3EADF" stroke-opacity=".3"/><g class="ring" id="ring"></g></svg>
+      <div class="core"><strong>500 €</strong><span>доступ<br>на 12 місяців</span></div>
+    </div>
+    <div class="offer-tx">
+      <h2 class="reveal">Один пакет. Цілий рік доступу</h2>
+      <ul class="pack" id="pack">
+        <li class="reveal"><svg data-phase=".5" viewBox="-52 -52 104 104" aria-hidden="true"></svg><div><b>Усі уроки</b>Блоки «Мама» і «Тато»</div></li>
+        <li class="reveal"><svg data-phase=".5" viewBox="-52 -52 104 104" aria-hidden="true"></svg><div><b>Записи всіх практик</b>Окремо на платформі, у форматі медитацій</div></li>
+        <li class="reveal"><svg data-phase=".5" viewBox="-52 -52 104 104" aria-hidden="true"></svg><div><b>Робочий воркбук</b>У ньому ви виконуєте практики</div></li>
+        <li class="reveal"><svg data-phase=".5" viewBox="-52 -52 104 104" aria-hidden="true"></svg><div><b>Дорожня карта</b>Порядок роботи з практиками</div></li>
+        <li class="reveal"><svg data-phase=".5" viewBox="-52 -52 104 104" aria-hidden="true"></svg><div><b>Бонус: йога кундаліні</b>Практика «Місяць/Сонце»</div></li>
+      </ul>
+      <div class="offer-cta" data-cta-zone>
+        <!-- ОПЛАТА: замінити href на посилання оплати 500 € і прибрати рядок про менеджера -->
+        <a class="btn" data-cta href="https://t.me/okacademyonline" target="_blank" rel="noopener">Доєднатися за 500 €</a>
+        <p>Оформити участь допоможе менеджер у Telegram.</p>
+        <button class="link" type="button" data-open="pay">Як проходить оплата</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sect moonbg" aria-label="Запитання">
+  <div class="wrap faq">
+    <div>
+      <h2 class="reveal">Перш ніж почати</h2>
+      <p class="sup">Технічна підтримка на звʼязку з понеділка до пʼятниці, 9:00–18:00 за Києвом.</p>
+      <a class="link" href="https://t.me/okacademyonline" target="_blank" rel="noopener">Написати в Telegram</a>
+    </div>
+    <div>
+      <details><summary>Скільки часу діє доступ?<i></i></summary><p>Рік. За цей час можна пройти програму у своєму темпі й повертатися до уроків і практик.</p></details>
+      <details><summary>Як проходить навчання?<i></i></summary><p>Самостійно, в особистому кабінеті на платформі OKacademy.online. Порядок практик підказує дорожня карта.</p></details>
+      <details><summary>Чим можна оплатити?<i></i></summary><p>Карткою Visa або Mastercard будь-якої країни, крім рф, а також через Apple Pay чи Google Pay. Кошти знімаються в гривнях за курсом євро на момент оплати.</p></details>
+      <details><summary>Що буде після оплати?<i></i></summary><p>Одразу прийде підтвердження від платіжної системи, а протягом 30 хвилин лист від OKacademy.online. Логін і пароль надходять при першій реєстрації. Після входу ви побачите продукт «Програма МАМА-ТАТО».</p></details>
+      <details><summary>Що робити, якщо лист не прийшов?<i></i></summary><p>Запросіть новий пароль на сторінці входу до платформи або напишіть нам у Telegram чи на <a href="mailto:info@okacademy.online">info@okacademy.online</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sect sunbg fin" aria-label="Фінал">
+  <div class="halo" data-bleed aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="reveal">Мамине. Татове. Нарешті ваше</h2>
+    <p class="lead reveal">Програма «Мама–Тато», доступ на рік, 500&nbsp;€.</p>
+    <div data-cta-zone><a class="btn" data-cta href="https://t.me/okacademyonline" target="_blank" rel="noopener">Доєднатися за 500 €</a></div>
+  </div>
+</section>
+</main>
+
+<footer class="legal">
+  <div class="wrap cols">
+    <p>ФОП Ковальчук Ольга Степанівна<br>ЄДРПОУ 3131410104</p>
+    <nav aria-label="Контакти й документи">
+      <a href="https://t.me/okacademyonline">Telegram</a><a href="https://www.instagram.com/olga.kovalchuk_/">Instagram</a><a href="mailto:info@okacademy.online">info@okacademy.online</a>
+      <a href="https://okacademy.online/oferta">Договір оферти</a><a href="https://okacademy.online/policy">Політика конфіденційності</a>
+    </nav>
+    <small>Ми не даємо жодних гарантій, що ви досягнете певних результатів за допомогою наших інструментів, стратегій або інформації. Усі продукти й сервіси компанії призначені для освітніх цілей. Ви несете відповідальність за свої дії та результати. Реєструючись на цьому сайті, ви знімаєте з нас відповідальність за ваші дії та результати.</small>
+    <small>Усі права захищені. Копіювання матеріалів дозволяється тільки з погодження правовласників.</small>
+  </div>
+</footer>
+
+<div class="sticky-cta" data-sticky-cta><a class="btn" href="#offer">Програма на рік за 500 €</a></div>
+
+<aside class="help" id="help" aria-label="Допомога">
+  <button class="x" type="button" aria-label="Закрити">×</button>
+  <b>Лишились питання?</b>
+  <p>Розкажемо про програму й допоможемо з оплатою.</p>
+  <a class="link" href="https://t.me/okacademyonline" target="_blank" rel="noopener">Написати менеджеру</a>
+</aside>
+
+<dialog id="sphere" aria-labelledby="sphT"><div class="dlg"><div class="eye" aria-hidden="true"></div><button class="x" type="button" aria-label="Закрити">×</button><h2 id="sphT"></h2><ul id="sphL"></ul><nav><button class="link" type="button" id="prev">Попередня</button><button class="link" type="button" id="next">Наступна сфера</button></nav></div></dialog>
+
+<dialog id="pay" aria-labelledby="payT"><div class="dlg"><div class="eye" aria-hidden="true"></div><button class="x" type="button" aria-label="Закрити">×</button><h2 id="payT">Як проходить оплата</h2><ol>
+  <li>Натискаєте «Доєднатися» й оформлюєте участь.</li>
+  <li>Оплачуєте карткою Visa, Mastercard, через Apple Pay або Google Pay. Сума в гривнях за курсом євро на момент оплати.</li>
+  <li>Отримуєте підтвердження платежу, а протягом 30 хвилин лист від OKacademy.online.</li>
+  <li>Входите в кабінет і відкриваєте «Програма МАМА-ТАТО».</li></ol>
+  <a class="btn" style="width:100%;margin-top:.5rem" data-cta href="https://t.me/okacademyonline" target="_blank" rel="noopener">Доєднатися за 500 €</a></div></dialog>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // Фаза місяця: 0 новий, .5 повний, 1 знову новий
+  const phase = (f, r = 50) => {
+    if (f <= 0.001 || f >= .999) return '';
+    if (Math.abs(f - .5) < .001) return `M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${r} ${r} 0 0 1 0 ${-r}Z`;
+    const k = Math.cos(2 * Math.PI * f), rx = Math.abs(k) * r, w = f < .5;
+    return `M0 ${-r}A${r} ${r} 0 0 ${w ? 1 : 0} 0 ${r}A${rx} ${r} 0 0 ${(k > 0) === w ? 0 : 1} 0 ${-r}Z`;
+  };
+  $$('svg[data-phase]').forEach(s => s.innerHTML = `<circle r="50" fill="#17483A" stroke="#6F9382" stroke-width="2"/><path fill="#FF9438" d="${phase(+s.dataset.phase)}"/>`);
+  $('#ring').innerHTML = Array.from({ length: 12 }, (_, i) => {
+    const a = i / 12 * 2 * Math.PI - Math.PI / 2;
+    return `<g class="mo" style="--i:${i}" transform="translate(${200 + 172 * Math.cos(a)} ${200 + 172 * Math.sin(a)})"><circle r="21" fill="#17483A" stroke="#E3EADF" stroke-opacity=".45"/><path fill="#E3EADF" d="${phase((i + 1) / 13, 21)}"/></g>`;
+  }).join('');
+
+  // Ситуації
+  const items = ['Не відчуваю спокою','Постійна метушня й тривожність','Були стосунки з приниженням або аб’юзом','Не виходжу на бажані масштаби','Не складаються стосунки з чоловіками','Відчуваю внутрішню невизначеність','Не знаходжу спільної мови з дітьми','Часто агресія, роздратування, апатія','Не влаштовує мій заробіток','Порівнюю себе з іншими не на свою користь','Лінь і прокрастинація','Немає енергії на будь-які дії','Не можу влаштувати власне житло','Постійна провина і страхи','Боюсь проявлятись: виступи, ефіри, сторіс'];
+  $('#chips').innerHTML = items.map(t => `<button type="button" class="chip" aria-pressed="false">${t}</button>`).join('');
+  let shown = 0, raf;
+  const drawMoon = () => {
+    const n = $$('.chip[aria-pressed=true]').length, to = n / items.length * .5;
+    $('#count').textContent = `Відгукнулось: ${n} з ${items.length}`;
+    cancelAnimationFrame(raf);
+    (function step() {
+      shown = calm ? to : shown + (to - shown) * .14;
+      if (Math.abs(to - shown) < .002) shown = to;
+      $('#lit').setAttribute('d', phase(shown));
+      if (shown !== to) raf = requestAnimationFrame(step);
+    })();
+  };
+  $('#chips').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); drawMoon();
+  });
+
+  // Сфери та вікна
+  const spheres = [
+    ['Фінанси', ['Поступове збільшення фінансового потоку', 'Гроші створюються з легкістю', 'Відчуття, як приходить ваш фінансовий масштаб']],
+    ['Карʼєра', ['Зникають претензії до керівництва', 'Вас помічають на роботі й прислухаються до вас', 'Новий рівень у професії: підвищення, нові клієнти']],
+    ['Здоровʼя', ['Менше тривожності', 'Гармонія та спокій', 'Приплив енергії й бадьорості']],
+    ['Яскравість життя', ['Кращі умови, у яких ви живете', 'Нові люди поруч', 'Менше страху проявлятись у світ']],
+    ['Оточення', ['Вас починають помічати', 'Змінюється ставлення чоловіків навколо вас', 'Ви менше порівнюєте себе з іншими й критикуєте себе']],
+    ['Сімʼя', ['Ваша робота відображається і на партнері, якщо він є', 'Розуміння, як екологічно взаємодіяти з дітьми', 'Нові барви в інтимному житті']],
+    ['Особистий ріст', ['Стійкість і внутрішня опора', 'Більше жіночності та впевненості', 'Любов до себе й дозвіл собі на більше']]
+  ];
+  $('#orbs').innerHTML = spheres.map((s, i) => `<button type="button" class="orb" data-i="${i}" aria-haspopup="dialog">${s[0]}<span>Відкрити</span></button>`).join('');
+  let cur = 0;
+  const fill = i => { cur = (i + spheres.length) % spheres.length; $('#sphT').textContent = spheres[cur][0]; $('#sphL').innerHTML = spheres[cur][1].map(t => `<li>${t}</li>`).join(''); };
+  $('#orbs').addEventListener('click', e => { const b = e.target.closest('.orb'); if (b) { fill(+b.dataset.i); $('#sphere').showModal(); } });
+  $('#prev').onclick = () => fill(cur - 1); $('#next').onclick = () => fill(cur + 1);
+  $$('[data-open]').forEach(b => b.onclick = () => $('#' + b.dataset.open).showModal());
+  $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('.x')) d.close(); }));
+
+  // Поява блоків
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.reveal,#year').forEach(el => io.observe(el));
+
+  // Закріплена кнопка ховається, коли видно основну
+  const sticky = $('[data-sticky-cta]'), seen = new Set();
+  const zio = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); sticky.classList.toggle('on', !seen.size); });
+  $$('[data-cta-zone]').forEach(z => zio.observe(z));
+
+  // Підказка: один раз за візит, після 55% сторінки
+  const help = $('#help'); let helped = false;
+  try { helped = !!sessionStorage.getItem('mt-help'); } catch {}
+  const closeHelp = () => help.classList.remove('on');
+  help.querySelector('.x').onclick = closeHelp;
+  // не заважає, коли на екрані кнопка покупки
+  const hio = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && closeHelp()));
+  $$('[data-cta-zone],.year').forEach(z => hio.observe(z));
+
+  // Рух від скролу
+  const ecl = $('#eclipse'), says = $$('.says>div'), steps = $('#steps'), clamp = v => Math.max(0, Math.min(1, v));
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  let tick = false;
+  const onScroll = () => {
+    tick = false;
+    const vh = innerHeight;
+    if (!calm) {
+      const r = ecl.getBoundingClientRect(), t = clamp(-r.top / (r.height - vh));
+      ecl.style.setProperty('--p', ease(clamp((t + .12) / .3)));
+      ecl.style.setProperty('--q', ease(clamp((t - .3) / .34)));
+      ecl.style.setProperty('--you', clamp((t - .62) / .1));
+      const k = t < .34 ? 0 : t < .66 ? 1 : 2;
+      says.forEach((s, i) => s.classList.toggle('on', i === k));
+      const sr = steps.getBoundingClientRect();
+      steps.style.setProperty('--s', clamp((vh * .7 - sr.top) / sr.height));
+    }
+    if (!helped && scrollY / (document.documentElement.scrollHeight - vh) > .55 && !document.querySelector('dialog[open]')) {
+      helped = true; help.classList.add('on'); try { sessionStorage.setItem('mt-help', 1); } catch {}
+      setTimeout(closeHelp, 12000);
+    }
+  };
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll); onScroll();
+
+  // UTM на сторінку оплати
+  const utm = new URLSearchParams(location.search);
+  [...utm.keys()].forEach(k => { if (!/^(utm_|fbclid|gclid)/.test(k)) utm.delete(k); });
+  if ([...utm].length) $$('a[data-cta]').forEach(a => { const u = new URL(a.href); utm.forEach((v, k) => u.searchParams.set(k, v)); a.href = u; });
+})();
+</script>
+</body>
+</html>
