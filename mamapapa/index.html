@@ -201,7 +201,7 @@ html:not(.js) .eclipse,html:not(.js) .pin{height:auto;position:relative}
 .pack svg{width:30px;margin-top:.05em}
 .pack b{display:block;font:600 1.35rem/1.2 var(--display);margin-bottom:.2rem}
 .offer-cta{margin-top:1.75rem;display:flex;flex-direction:column;gap:.5rem}
-.offer-cta p{font-size:1rem}.offer-cta .agree{font-size:.9375rem;line-height:1.6;max-width:44ch}.agree a{display:inline-block;padding-block:.7rem;margin-block:-.7rem}
+.offer-cta p{font-size:1rem}.offer-cta .back14{border:1.5px solid var(--sun);border-radius:1.25rem;padding:.9rem 1.15rem;margin-top:.6rem;max-width:34rem}.offer-cta .agree{font-size:.9375rem;line-height:1.6;max-width:44ch}.agree a{display:inline-block;padding-block:.7rem;margin-block:-.7rem}
 @media (min-width:1000px){.offer{grid-template-columns:1fr 1fr;gap:6vw;align-items:center}.offer h2{margin-bottom:2rem}.year{margin-left:-4vw;width:calc(100% + 4vw);max-width:44rem}.offer-cta{align-items:flex-start}.offer-tx{order:2}}
 .offer h2{margin-bottom:1.5rem}
 
@@ -411,6 +411,7 @@ body:has(dialog[open]){overflow:hidden}
         <!-- ОПЛАТА: замінити href на посилання оплати 500 € і прибрати рядок про менеджера -->
         <a class="btn" data-cta href="https://t.me/okacademyonline" target="_blank" rel="noopener">Доєднатися за 500 €</a>
         <p>Оформити участь допоможе менеджер у Telegram.</p>
+        <p class="back14"><b>14 днів на рішення.</b> Не почали навчання: повернемо 100%. Почали, але не підійшло: 50%.</p>
         <button class="link" type="button" data-open="pay">Як проходить оплата</button>
         <p class="agree">Оплачуючи участь, ви погоджуєтесь із <a href="../oferta/index.html" target="_blank" rel="noopener">договором оферти</a> та <a href="../policy/index.html" target="_blank" rel="noopener">політикою конфіденційності</a>.</p>
       </div>
@@ -427,10 +428,11 @@ body:has(dialog[open]){overflow:hidden}
     </div>
     <div>
       <details><summary>Скільки часу діє доступ?<i></i></summary><p>Рік. За цей час можна пройти програму у своєму темпі й повертатися до уроків і практик.</p></details>
-      <details><summary>Як проходить навчання?<i></i></summary><p>Самостійно, в особистому кабінеті на платформі OKacademy.online. Порядок практик підказує дорожня карта.</p></details>
+      <details><summary>Як проходить навчання?<i></i></summary><p>Самостійно, в особистому кабінеті на <a href="https://okacademy.kwiga.com/" target="_blank" rel="noopener">нашій платформі</a>. Порядок практик підказує дорожня карта.</p></details>
       <details><summary>Чим можна оплатити?<i></i></summary><p>Карткою Visa або Mastercard будь-якої країни, крім рф, а також через Apple Pay чи Google Pay. Кошти знімаються в гривнях за курсом євро на момент оплати.</p></details>
-      <details><summary>Що буде після оплати?<i></i></summary><p>Одразу прийде підтвердження від платіжної системи, а протягом 30 хвилин лист від OKacademy.online. Логін і пароль надходять при першій реєстрації. Після входу ви побачите продукт «Програма МАМА-ТАТО».</p></details>
-      <details><summary>Що робити, якщо лист не прийшов?<i></i></summary><p>Запросіть новий пароль на сторінці входу до платформи або напишіть нам у Telegram чи на <a href="mailto:info@okacademy.online">info@okacademy.online</a>.</p></details>
+      <details><summary>Чи можна повернути гроші?<i></i></summary><p>Так, протягом 14 днів від оплати. Якщо ви ще не почали навчання, повернемо всю суму. Якщо почали й вам не підійшло, повернемо 50%. Напишіть нам на <a href="mailto:info@okacademy.online">info@okacademy.online</a>.</p></details>
+      <details><summary>Що буде після оплати?<i></i></summary><p>Одразу прийде підтвердження від платіжної системи, а протягом 30 хвилин лист із підтвердженням. Логін і пароль надходять при першій реєстрації. Після входу ви побачите продукт «Програма МАМА-ТАТО».</p></details>
+      <details><summary>Що робити, якщо лист не прийшов?<i></i></summary><p>Запросіть новий пароль на <a href="https://okacademy.kwiga.com/" target="_blank" rel="noopener">сторінці платформи</a> або напишіть нам у Telegram чи на <a href="mailto:info@okacademy.online">info@okacademy.online</a>.</p></details>
     </div>
   </div>
 </section>
@@ -471,7 +473,7 @@ body:has(dialog[open]){overflow:hidden}
 <dialog id="pay" aria-labelledby="payT"><div class="dlg"><div class="eye" aria-hidden="true"></div><button class="x" type="button" aria-label="Закрити">×</button><h2 id="payT">Як проходить оплата</h2><ol>
   <li>Натискаєте «Доєднатися» й оформлюєте участь.</li>
   <li>Оплачуєте карткою Visa, Mastercard, через Apple Pay або Google Pay. Сума в гривнях за курсом євро на момент оплати.</li>
-  <li>Отримуєте підтвердження платежу, а протягом 30 хвилин лист від OKacademy.online.</li>
+  <li>Отримуєте підтвердження платежу, а протягом 30 хвилин лист із підтвердженням участі.</li>
   <li>Входите в кабінет і відкриваєте «Програма МАМА-ТАТО».</li></ol>
   <a class="btn" style="width:100%;margin-top:.5rem" data-cta href="https://t.me/okacademyonline" target="_blank" rel="noopener">Доєднатися за 500 €</a></div></dialog>
 
