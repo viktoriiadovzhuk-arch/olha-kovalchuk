@@ -9,8 +9,8 @@
 <meta property="og:description" content="Уроки, практики й воркбук про вплив батьківських програм на ваше життя. Доступ на рік, 500 €.">
 <meta property="og:type" content="website">
 <!-- Коли буде фото: <meta property="og:image" content="https://ДОМЕН/mamapapa/images/og.jpg"> -->
-<meta name="theme-color" content="#0A2C2A">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='16' r='11' fill='%23E3EADF'/%3E%3Ccircle cx='20' cy='16' r='11' fill='%23FF9438' fill-opacity='.88'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#FBFAFC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='16' r='11' fill='%23C5D7EF'/%3E%3Ccircle cx='20' cy='16' r='11' fill='%23F0ADA6' fill-opacity='.88'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,12 +18,13 @@
 <!-- Meta Pixel / GA4 сюди -->
 <style>
 :root{
-  --pine:#0A2C2A; --pine-2:#175A53; --moon:#E2F0E9; --paper:#FDF8F1; --sun:#FF9A5C; --sun-2:#FFD27A;
-  --g-sun:radial-gradient(circle at 66% 24%,#FFE7A6,#FFB860 34%,#FF7F66 74%,#E9607E);
-  --g-moon:radial-gradient(circle at 32% 24%,#fff,#DFF2EA 36%,#9AD2C7 76%,#63ABA8);
-  --g-btn:linear-gradient(100deg,#FFD786,#FFA45F 52%,#FF8069);
-  --g-night:linear-gradient(140deg,#2A8A80,#0F4742 60%,#0A2C2A);
-  --ink:#10261F; --soft:#3E544B; --line:rgba(16,38,31,.2);
+  --ink:#232C47; --paper:#FBFAFC; --c1:#EDF1F9; --c2:#DBE4F3; --c3:#F3D3D0; --warm:#F9D5CB; --deep:#26345C; --deep2:#5C72A8;
+  --pine:var(--deep); --pine-2:var(--deep2); --moon:var(--c1); --sun:#F0ADA6; --sun-2:#F0ADA6; --line:color-mix(in srgb,var(--ink) 25%,transparent);
+  --s0:#FFF4E8; --s1:#FBD6C3; --s2:#F0ADA6; --s3:#DB8C9A;
+  --g-sun:radial-gradient(circle at 66% 24%,#FFF4E8,#FBD6C3 38%,#F0ADA6 78%,#DB8C9A);
+  --g-moon:radial-gradient(circle at 32% 24%,#FFFFFF,#EEF4FB 38%,#C5D7EF 78%,#9AB5DC);
+  --g-deep:linear-gradient(110deg,var(--deep2),var(--deep));
+  --g-light:linear-gradient(100deg,#FFF4E8,#FBD6C3);
   --display:"Commissioner",system-ui,sans-serif; --body:"Commissioner",system-ui,sans-serif;
   --fs-h2:clamp(2.25rem,min(8.6vw,9vh),5.25rem);
   --fs-h3:clamp(1.3rem,4.6vw,1.9rem);
@@ -258,71 +259,68 @@ dialog[open]{animation:sheet .55s var(--ease)}dialog[open]::backdrop{animation:f
 @media (min-width:700px){.dlg{padding:2.75rem}}
 body:has(dialog[open]){overflow:hidden}
 
-/* ---------- барви: ніч, світанок, день, захід ---------- */
-body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
-.aura{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit;-webkit-mask:linear-gradient(transparent,#000 18rem,#000 calc(100% - 18rem),transparent);mask:linear-gradient(transparent,#000 18rem,#000 calc(100% - 18rem),transparent)}
-.hero .aura{-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
-.aura i{position:absolute;width:max(70vw,34rem);aspect-ratio:1;border-radius:50%;animation:drift 22s ease-in-out infinite alternate}
-.aura i:nth-child(1){left:-22vw;top:-18%;background:radial-gradient(closest-side,rgba(58,170,156,.62),transparent)}
-.aura i:nth-child(2){right:-18vw;top:22%;background:radial-gradient(closest-side,rgba(255,122,102,.5),transparent);animation-duration:28s;animation-direction:alternate-reverse}
-.aura i:nth-child(3){left:18vw;bottom:-42%;background:radial-gradient(closest-side,rgba(255,122,102,.34),transparent);animation-duration:34s}
-@keyframes drift{from{transform:translate(-5%,-4%) scale(.92)}to{transform:translate(9%,8%) scale(1.12)}}
+/* ---------- барви: одна споріднена гама, світло перетікає від блоку до блоку ---------- */
+.aura{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+.orbs-s .aura{-webkit-mask:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.aura i{position:absolute;width:max(64vw,32rem);aspect-ratio:1;border-radius:50%;animation:drift 24s ease-in-out infinite alternate}
+.aura i:nth-child(1){left:-20vw;top:-20%;background:radial-gradient(closest-side,#fff,transparent)}
+.aura i:nth-child(2){right:-16vw;top:10%;background:radial-gradient(closest-side,var(--warm),transparent);opacity:.75;animation-duration:30s;animation-direction:alternate-reverse}
+.aura i:nth-child(3){left:10vw;bottom:-45%;background:radial-gradient(closest-side,var(--c3),transparent);opacity:.7;animation-duration:36s}
+@keyframes drift{from{transform:translate(-5%,-4%) scale(.94)}to{transform:translate(8%,7%) scale(1.1)}}
 .hero>.wrap,.dark>.wrap,.fin>.wrap{position:relative;z-index:1}
-.dawn,.dusk{height:clamp(19rem,38vw,34rem);margin-block:-1px;position:relative}
-.dawn{z-index:3;background:linear-gradient(#0A2C2A,#1B6660 24%,#8D8C8B 43%,#F2997F 62%,#FFD3AC 81%,#FDF8F1)}
-.dusk{background:linear-gradient(#FDF8F1,#FFD3AC 19%,#F2997F 38%,#8D8C8B 57%,#1B6660 76%,#0A2C2A)}
 
-.btn{background:var(--g-btn)}
-.sunbg .btn,.sunbg .btn::before{background:var(--g-night)}
-.disc.m{background:var(--g-moon);box-shadow:0 0 110px rgba(134,214,200,.4)}
-.disc.s{background:var(--g-sun);box-shadow:0 0 110px rgba(255,132,96,.5)}
-h1 span{background:linear-gradient(95deg,#fff,#A9E0D3);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
-h1 span:last-child{background-image:linear-gradient(95deg,#FFE3A0,#FF9D6E 60%,#FF8577)}
-h1 .dash{background-image:linear-gradient(95deg,#A9E0D3,#FFE3A0)}
-.ph{color:#fff;background:linear-gradient(165deg,#1B6660,#6B5C66 58%,#C9685F)}
+.btn,.sunbg .btn{background:var(--g-deep);color:#fff}
+.btn::before,.sunbg .btn::before{background:var(--deep2)}
+#offer .btn{background:var(--g-light);color:var(--ink)}#offer .btn::before{background:#fff}
+
+.hero{background:linear-gradient(transparent 60%,var(--c2)),linear-gradient(165deg,var(--paper),var(--c1) 45%,var(--c2));color:var(--ink)}
+h1 span{background:linear-gradient(95deg,var(--deep),var(--deep2));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.disc.m{background:var(--g-moon);box-shadow:0 18px 80px color-mix(in srgb,var(--s2) 28%,transparent)}
+.disc.s{background:var(--g-sun);box-shadow:0 18px 80px color-mix(in srgb,var(--s2) 45%,transparent)}
+.orbit{border-color:color-mix(in srgb,var(--deep2) 30%,transparent)}.orbit::after{background:var(--deep2)}
 .lens{background:none}
+.ph{color:var(--ink);background:linear-gradient(165deg,#fff,var(--c1) 40%,var(--c3))}
 
-.eclipse{background:radial-gradient(70vw 60vw at 0 45%,rgba(171,222,209,.6),transparent 70%),radial-gradient(70vw 60vw at 100% 70%,rgba(255,190,160,.6),transparent 70%),var(--paper)}
-.sky .a{background:radial-gradient(circle at 32% 26%,#E9F7F1,#A5D8CC 60%,#78BDB4)}
-.sky i{mix-blend-mode:normal}
-.sky .b{background:radial-gradient(circle at 66% 24%,rgba(255,231,166,.9),rgba(255,184,96,.84) 34%,rgba(255,127,102,.8) 74%,rgba(233,96,126,.84));box-shadow:0 0 90px rgba(255,150,110,.35)}
-
-.know-s{background:linear-gradient(#FDF8F1,#D3ECE3 26%,#E9F1E6 62%,#FFE2D0)}
+.eclipse{background:linear-gradient(var(--c2),var(--paper) 35%,var(--paper) 80%,var(--c1))}
+.sky .a{background:var(--g-moon)}.sky .b{background:var(--g-sun)}
+.sky i{mix-blend-mode:normal}.sky .b{opacity:.84}
+.know-s{background:linear-gradient(var(--c1),var(--c2))}
 .gauge{background:none}
-.chip{border:1px solid rgba(16,38,31,.45);background:rgba(255,255,255,.45)}
-.chip[aria-pressed=true]{background:var(--g-night);border-color:transparent}
-@media (max-width:999px){.gauge{background:rgba(224,240,232,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter)}}
-
-#themes{background:linear-gradient(#FFE2D0,#FFCB8C 20%,#FF9F6C 62%,#FF8A80)}
-.themes li,.themes li:last-child{border-color:rgba(16,38,31,.4);border-width:1px 0 0}.themes li:last-child{border-bottom-width:1px}
-.halo{background:radial-gradient(circle at 40% 40%,rgba(255,244,205,.95),rgba(255,214,140,.35) 55%,transparent 72%);opacity:1;animation:drift 20s ease-in-out infinite alternate}
-.how-s{background:linear-gradient(#FF8A80,#FFC4AE 11%,#FFE9DA 26%,#FDF8F1 48%)}
-.steps::after{background:linear-gradient(#FFC46E,#FF7F66,#1B6660)}
-
+.chip{border:1px solid color-mix(in srgb,var(--ink) 35%,transparent);background:rgba(255,255,255,.55)}
+.chip[aria-pressed=true]{background:var(--g-deep);border-color:transparent}
+@media (max-width:999px){.gauge{background:color-mix(in srgb,var(--c1) 88%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter)}}
+#themes{background:linear-gradient(var(--c2),var(--c3))}
+.themes li,.themes li:last-child{border-color:var(--line);border-width:1px 0 0}.themes li:last-child{border-bottom-width:1px}
+.halo{top:0;background:radial-gradient(closest-side,#fff,color-mix(in srgb,var(--warm) 60%,transparent) 55%,transparent);opacity:.8;animation:drift 22s ease-in-out infinite alternate}
+.how-s{background:linear-gradient(var(--c3),var(--c1) 30%,var(--paper) 70%)}
+.steps::after{background:linear-gradient(var(--s1),var(--s3),var(--deep2))}
+.orbs-s{background:linear-gradient(var(--paper),var(--c1) 30%,var(--c2));color:var(--ink)}
 .orb,.orb:nth-child(3n+1){background:var(--g-moon)}
 .orb:nth-child(3n+2){background:var(--g-sun)}
-.orb:nth-child(3n){background:radial-gradient(circle at 34% 24%,#4DB3A6,#1B6660 55%,#0E403C);box-shadow:none;color:#fff}
-.orb:focus-visible{outline-color:#fff}
+.orb:nth-child(3n){background:radial-gradient(circle at 34% 24%,color-mix(in srgb,var(--deep2) 72%,#fff),var(--deep2) 52%,var(--deep));box-shadow:none;color:#fff}
 
-/* горизонт: світла секція сходить дугою */
 .rise{--h:clamp(2rem,7vw,7rem);border-radius:50% 50% 0 0/var(--h) var(--h) 0 0;margin-top:calc(var(--h)*-1);z-index:2}
-.who-s{background:linear-gradient(172deg,#D3ECE3,#F4F1E4 44%,#FFDCCD)}
-.teach li{background:rgba(255,255,255,.7)}
-.revs-s{background:linear-gradient(#FFDCCD,#FDF8F1 45%,#FFD9B4 78%,#FF9F7C);padding-bottom:calc(var(--sect) + 7vw)}
-#offer{background:linear-gradient(#12504A,#0A2C2A 45%);box-shadow:0 -30px 90px rgba(255,214,150,.75)}
-.years b{background:linear-gradient(95deg,#1B6660,#D9604F);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.04em;padding:.04em .05em .04em 0}
-.rev{background:linear-gradient(150deg,#fff,#D3ECE3)}
-.rev:nth-child(2){background:linear-gradient(150deg,#FFE0A0,#FFA468 60%,#FF8A78)}
-.rev:nth-child(3){background:var(--g-night);color:#fff}
-.core{background:var(--g-sun);box-shadow:0 0 120px rgba(255,132,96,.5)}
-.faq-s{background:linear-gradient(#FDF8F1,#E3F1EA 48%,#FFE2D0)}
-details,details:last-child{border-color:rgba(16,38,31,.4);border-width:1px 0 0;border-style:solid}details:last-child{border-bottom-width:1px}
-summary i::before{background:linear-gradient(140deg,#4DB3A6,#0F4742)}summary i::after{background:var(--g-sun);mix-blend-mode:normal;opacity:.9}
-.fin{background:linear-gradient(#FFE2D0,#FFCB8C 24%,#FF9F6C 64%,#F57C80)}
-footer.legal{background:linear-gradient(#0F4742,#0A2C2A 60%)}
-dialog{background:linear-gradient(165deg,#FDF8F1 40%,#FFE2D0)}
+.who-s{background:linear-gradient(var(--paper),var(--c1))}
+.teach li{background:rgba(255,255,255,.75)}
+.years b{background:linear-gradient(95deg,var(--deep2),var(--s3));-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.04em;padding:.04em .05em .04em 0}
+.revs-s{background:linear-gradient(var(--c1),var(--c2));padding-bottom:calc(var(--sect) + 7vw)}
+.rev{background:linear-gradient(150deg,#fff,var(--c1))}
+.rev:nth-child(2){background:linear-gradient(150deg,var(--s0),var(--s1))}
+.rev:nth-child(3){background:var(--g-deep);color:#fff}
+#offer{background:linear-gradient(170deg,var(--deep2),var(--deep) 55%);color:#fff;padding-bottom:calc(var(--sect) + 7vw)}
+#offer .aura i:nth-child(1){background:radial-gradient(closest-side,color-mix(in srgb,var(--s2) 45%,transparent),transparent)}
+#offer .aura i:nth-child(2),#offer .aura i:nth-child(3){background:radial-gradient(closest-side,color-mix(in srgb,var(--s3) 35%,transparent),transparent)}
+.core{background:var(--g-sun);box-shadow:0 0 110px color-mix(in srgb,var(--s1) 45%,transparent)}
+.faq-s{background:linear-gradient(var(--paper),var(--c1))}
+details,details:last-child{border-color:var(--line);border-width:1px 0 0;border-style:solid}details:last-child{border-bottom-width:1px}
+summary i::before{background:var(--g-deep)}summary i::after{background:var(--g-sun);mix-blend-mode:normal;opacity:.9}
+.fin{background:linear-gradient(var(--c1),var(--c2) 40%,var(--c3))}
+footer.legal{position:relative;z-index:3;background:var(--deep);color:#fff}
+dialog{background:linear-gradient(165deg,var(--paper) 40%,var(--c2))}
+dialog::backdrop{background:color-mix(in srgb,var(--deep) 70%,transparent)}
 .dlg .eye{background:var(--g-sun)}
-.help{background:linear-gradient(150deg,#fff,#E0F2EA)}
+.help{background:linear-gradient(150deg,#fff,var(--c1))}
+.help,.sticky-cta .btn{box-shadow:0 12px 40px color-mix(in srgb,var(--deep) 28%,transparent)}
 
 /* ---------- поява ---------- */
 .js .reveal{opacity:0;translate:0 34px;transition:opacity .8s,translate .9s var(--ease);transition-delay:var(--d,0ms)}
@@ -337,7 +335,7 @@ dialog{background:linear-gradient(165deg,#FDF8F1 40%,#FFE2D0)}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="lens" clipPathUnits="objectBoundingBox"><path d="M.5 0A.8333 .5455 0 0 1 .5 1A.8333 .5455 0 0 1 .5 0Z"/></clipPath><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFE08F"/><stop offset=".5" stop-color="#FFA45F"/><stop offset="1" stop-color="#F56E70"/></linearGradient><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#8FD0C4"/></linearGradient></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="lens" clipPathUnits="objectBoundingBox"><path d="M.5 0A.8333 .5455 0 0 1 .5 1A.8333 .5455 0 0 1 .5 0Z"/></clipPath><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop style="stop-color:var(--s0)"/><stop offset=".5" style="stop-color:var(--s1)"/><stop offset="1" style="stop-color:var(--s2)"/></linearGradient><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" style="stop-color:var(--c2)"/></linearGradient></svg>
 
 <main>
 <section class="hero dark" aria-label="Перший екран">
@@ -360,8 +358,6 @@ dialog{background:linear-gradient(165deg,#FDF8F1 40%,#FFE2D0)}
   </div>
 </section>
 
-<div class="dawn" aria-hidden="true"></div>
-
 <section class="eclipse" id="eclipse" aria-label="Вплив мами і тата">
   <div class="pin">
     <div class="sky" aria-hidden="true"><i class="a" data-bleed></i><i class="b" data-bleed></i><b>ви</b></div>
@@ -380,7 +376,7 @@ dialog{background:linear-gradient(165deg,#FDF8F1 40%,#FFE2D0)}
       <p class="lead reveal" style="margin-top:1.25rem">Торкніться ситуацій, у яких упізнаєте себе.</p>
     </div>
     <div class="gauge" aria-live="polite">
-      <svg viewBox="-52 -52 104 104" aria-hidden="true"><circle r="50" fill="#0F4742"/><path id="lit" fill="url(#gs)" d=""/></svg>
+      <svg viewBox="-52 -52 104 104" aria-hidden="true"><circle r="50" style="fill:var(--deep2)"/><path id="lit" fill="url(#gs)" d=""/></svg>
       <p id="count">Відгукнулось: 0 з 15</p>
     </div>
     <div class="know-r">
@@ -426,9 +422,7 @@ dialog{background:linear-gradient(165deg,#FDF8F1 40%,#FFE2D0)}
   </div>
 </section>
 
-<div class="dusk" aria-hidden="true"></div>
-
-<section class="sect dark" aria-label="Які зміни можливі" style="padding-top:2rem;padding-bottom:calc(var(--sect)*1.9 + 5vw)">
+<section class="sect dark orbs-s" aria-label="Які зміни можливі" style="padding-bottom:calc(var(--sect)*1.9 + 5vw)">
   <div class="aura" aria-hidden="true"><i data-bleed></i><i data-bleed></i><i data-bleed></i></div>
   <div class="wrap">
     <h2 class="reveal" style="max-width:15ch">Де ви можете відчути зміни</h2>
@@ -468,11 +462,11 @@ dialog{background:linear-gradient(165deg,#FDF8F1 40%,#FFE2D0)}
   </div>
 </section>
 
-<section class="sect dark rise" id="offer" aria-label="Вартість програми" style="padding-bottom:3rem">
+<section class="sect dark rise" id="offer" aria-label="Вартість програми">
   <div class="aura" aria-hidden="true"><i data-bleed></i><i data-bleed></i><i data-bleed></i></div>
   <div class="wrap offer">
     <div class="year" id="year">
-      <svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="172" fill="none" stroke="#E3EADF" stroke-opacity=".3"/><g class="ring" id="ring"></g></svg>
+      <svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="172" fill="none" stroke="#fff" stroke-opacity=".3"/><g class="ring" id="ring"></g></svg>
       <div class="core"><strong>500 €</strong><span>доступ<br>на 12 місяців</span></div>
     </div>
     <div class="offer-tx">
@@ -495,9 +489,7 @@ dialog{background:linear-gradient(165deg,#FDF8F1 40%,#FFE2D0)}
   </div>
 </section>
 
-<div class="dawn" aria-hidden="true"></div>
-
-<section class="sect faq-s" aria-label="Запитання" style="padding-top:2rem">
+<section class="sect faq-s rise" aria-label="Запитання">
   <div class="wrap faq">
     <div>
       <h2 class="reveal">Перш ніж почати</h2>
@@ -566,10 +558,10 @@ dialog{background:linear-gradient(165deg,#FDF8F1 40%,#FFE2D0)}
     const k = Math.cos(2 * Math.PI * f), rx = Math.abs(k) * r, w = f < .5;
     return `M0 ${-r}A${r} ${r} 0 0 ${w ? 1 : 0} 0 ${r}A${rx} ${r} 0 0 ${(k > 0) === w ? 0 : 1} 0 ${-r}Z`;
   };
-  $$('svg[data-phase]').forEach(s => s.innerHTML = `<circle r="50" fill="#1B6660"/><path fill="url(#gs)" d="${phase(+s.dataset.phase)}"/>`);
+  $$('svg[data-phase]').forEach(s => s.innerHTML = `<circle r="50" style="fill:var(--deep2)"/><path fill="url(#gs)" d="${phase(+s.dataset.phase)}"/>`);
   $('#ring').innerHTML = Array.from({ length: 12 }, (_, i) => {
     const a = i / 12 * 2 * Math.PI - Math.PI / 2;
-    return `<g class="mo" style="--i:${i}" transform="translate(${200 + 172 * Math.cos(a)} ${200 + 172 * Math.sin(a)})"><circle r="21" fill="#12504A" stroke="#BFE5DB" stroke-opacity=".5"/><path fill="url(#gm)" d="${phase((i + 1) / 13, 21)}"/></g>`;
+    return `<g class="mo" style="--i:${i}" transform="translate(${200 + 172 * Math.cos(a)} ${200 + 172 * Math.sin(a)})"><circle r="21" style="fill:var(--deep)" stroke="#fff" stroke-opacity=".4"/><path fill="url(#gm)" d="${phase((i + 1) / 13, 21)}"/></g>`;
   }).join('');
 
   // Ситуації
